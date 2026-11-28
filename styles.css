@@ -1,12 +1,10 @@
 
 :root {
   --green: #16D66A;
-  --green-light: #50F58F;
+  --green-light: #63FFA0;
   --green-dark: #087A3A;
   --black: #080B0D;
-  --black-soft: #101518;
   --gray: #A5ADB2;
-  --gray-light: #D4D9DC;
   --white: #FFFFFF;
 
   --font: "DM Sans", sans-serif;
@@ -30,42 +28,31 @@ body {
   overflow-x: hidden;
 }
 
-button, a {
-  font: inherit;
-  -webkit-tap-highlight-color: transparent;
-}
-
 a {
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button {
-  cursor: pointer;
-}
-
-/* =========================
-   PRIMEIRA TELA
-========================= */
+/* PRIMEIRA TELA */
 
 .hero {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
   isolation: isolate;
+  overflow: hidden;
+
   background:
     radial-gradient(
       ellipse at 50% 45%,
-      rgba(13, 69, 39, .15),
-      transparent 55%
+      rgba(15, 92, 48, .15),
+      transparent 60%
     ),
     #080B0D;
 }
 
-/* =========================
-   EFEITOS DE LUZ
-========================= */
+/* ILUMINAÇÃO */
 
 .light-effects {
   position: absolute;
@@ -78,49 +65,50 @@ button {
 .light-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: .3;
-  will-change: transform;
+  filter: blur(105px);
+  will-change: transform, opacity;
 }
 
 .orb-one {
-  width: 550px;
-  height: 550px;
-  background: #087A3A;
-  top: 10%;
+  width: 580px;
+  height: 580px;
+  top: 12%;
   left: 50%;
   transform: translateX(-50%);
+  background: #087A3A;
+  opacity: .28;
   animation: lightPulse 8s ease-in-out infinite alternate;
 }
 
 .orb-two {
-  width: 300px;
-  height: 300px;
-  background: #13D66B;
+  width: 350px;
+  height: 350px;
   top: 35%;
-  left: -180px;
-  opacity: .12;
+  left: -190px;
+  background: #16D66A;
+  opacity: .13;
   animation: floatLight 12s ease-in-out infinite alternate;
 }
 
 .orb-three {
-  width: 350px;
-  height: 350px;
-  background: #087A3A;
-  right: -180px;
+  width: 400px;
+  height: 400px;
+  right: -200px;
   bottom: 0;
+  background: #087A3A;
   opacity: .16;
   animation: floatLight 10s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes lightPulse {
   from {
-    opacity: .18;
+    opacity: .16;
     scale: .85;
   }
+
   to {
-    opacity: .36;
-    scale: 1.12;
+    opacity: .34;
+    scale: 1.15;
   }
 }
 
@@ -128,6 +116,7 @@ button {
   from {
     translate: 0 0;
   }
+
   to {
     translate: 45px -55px;
   }
@@ -138,11 +127,14 @@ button {
 .light-grid {
   position: absolute;
   inset: 0;
-  opacity: .12;
+  opacity: .11;
+
   background-image:
     linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+
   background-size: 85px 85px;
+
   mask-image: linear-gradient(
     to bottom,
     transparent,
@@ -152,37 +144,43 @@ button {
   );
 }
 
-/* =========================
-   BANNER PROMOCIONAL
-========================= */
+/* PROMOÇÃO */
 
 .promo-bar {
   position: relative;
   z-index: 5;
   width: 100%;
-  padding: 13px 20px;
-  background: rgba(14, 23, 18, .88);
-  border-bottom: 1px solid rgba(22,214,106,.25);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 20px;
+
+  background: rgba(13, 23, 17, .88);
+  border-bottom: 1px solid rgba(22,214,106,.23);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
 }
 
 .promo-content {
   width: min(1050px, 100%);
   margin: auto;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 17px;
 }
 
 .promo-dot {
   width: 9px;
   height: 9px;
   flex-shrink: 0;
-  background: var(--green);
+
   border-radius: 50%;
-  box-shadow: 0 0 12px var(--green);
+  background: var(--green);
+
+  box-shadow:
+    0 0 10px var(--green),
+    0 0 24px rgba(22,214,106,.65);
+
   animation: dotBlink 1.8s infinite;
 }
 
@@ -196,19 +194,25 @@ button {
 .promo-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .promo-text strong {
   color: var(--green-light);
   font-size: 10px;
-  letter-spacing: 1.4px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
-.promo-text span {
-  color: white;
+.promo-text > span {
+  color: #FFFFFF;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.promo-text b {
+  color: var(--green-light);
+  font-weight: 800;
 }
 
 .promo-text small {
@@ -216,43 +220,87 @@ button {
   font-size: 10px;
 }
 
-.promo-button {
+/* QUERO AGORA - TEXTO DESTACADO */
+
+.promo-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 11px 20px;
-  margin-left: 12px;
-  border: 1px solid rgba(22,214,106,.5);
-  border-radius: 30px;
-  background: var(--green);
-  color: #06130A;
-  font-size: 12px;
+  gap: 8px;
+
+  margin-left: 25px;
+  padding: 8px 0;
+
+  color: var(--green-light);
+  font-size: 13px;
   font-weight: 800;
-  transition: .3s ease;
-  box-shadow: 0 0 20px rgba(22,214,106,.16);
+  letter-spacing: .7px;
+
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 8px rgba(22,214,106,.7),
+    0 0 22px rgba(22,214,106,.4);
+
+  animation: ctaGlow 2.5s ease-in-out infinite alternate;
 }
 
-.promo-button:hover {
-  background: var(--green-light);
-  box-shadow: 0 0 30px rgba(22,214,106,.4);
-  transform: translateY(-2px);
+.promo-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 20px;
+  bottom: 2px;
+  height: 1px;
+
+  background: var(--green);
+
+  box-shadow: 0 0 9px var(--green);
+  transform-origin: left;
+  animation: underlineGlow 2s ease-in-out infinite alternate;
 }
 
-.promo-button span {
-  font-size: 16px;
+.promo-arrow {
+  font-size: 19px;
+  color: #FFFFFF;
 }
 
-/* =========================
-   CONTEÚDO PRINCIPAL
-========================= */
+@keyframes ctaGlow {
+  from {
+    opacity: .75;
+    text-shadow: 0 0 5px rgba(22,214,106,.35);
+  }
+
+  to {
+    opacity: 1;
+    text-shadow:
+      0 0 12px rgba(22,214,106,.9),
+      0 0 28px rgba(22,214,106,.5);
+  }
+}
+
+@keyframes underlineGlow {
+  from {
+    transform: scaleX(.55);
+    opacity: .55;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* CONTEÚDO */
 
 .hero-content {
   position: relative;
   z-index: 2;
+
   width: min(900px, calc(100% - 40px));
   margin: auto;
   padding: 36px 0 25px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -264,7 +312,7 @@ button {
 .brand-area {
   display: flex;
   justify-content: center;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
 
 .brand-logo {
@@ -275,9 +323,7 @@ button {
   object-fit: contain;
 }
 
-/* =========================
-   TÍTULO
-========================= */
+/* TÍTULO */
 
 .hero-heading {
   width: 100%;
@@ -288,11 +334,13 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
+
+  margin-bottom: 25px;
+
   color: #A8B3AC;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.3px;
-  margin-bottom: 25px;
 }
 
 .label-line {
@@ -308,34 +356,41 @@ button {
   font-weight: 800;
   letter-spacing: -5px;
   line-height: 1.07;
-  color: white;
+  color: #FFFFFF;
 }
 
 .hero-heading h1 span {
-  color: var(--green);
+  color: var(--green-light);
+
   text-shadow:
-    0 0 15px rgba(22,214,106,.25),
-    0 0 45px rgba(22,214,106,.13);
+    0 0 15px rgba(22,214,106,.35),
+    0 0 45px rgba(22,214,106,.18);
 }
+
+/* RESPOSTA À PERGUNTA */
 
 .hero-description {
-  max-width: 610px;
-  margin: 25px auto 0;
-  color: #B6BEC0;
+  max-width: 660px;
+  margin: 27px auto 0;
+
+  color: #BAC2BF;
   font-size: 16px;
-  line-height: 1.9;
   font-weight: 400;
+  line-height: 1.9;
 }
 
-/* =========================
-   BOTÕES
-========================= */
+.hero-description strong {
+  color: #FFFFFF;
+}
+
+/* BOTÕES PRINCIPAIS */
 
 .hero-actions {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 17px;
+
   width: 100%;
   margin-top: 37px;
 }
@@ -345,13 +400,17 @@ button {
   min-width: 225px;
   min-height: 62px;
   padding: 0 27px;
+
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: 20px;
+
   border-radius: 50px;
+
   font-size: 15px;
   font-weight: 800;
+
   transition: .3s ease;
 }
 
@@ -359,6 +418,7 @@ button {
   color: #04140A;
   background: var(--green);
   border: 1px solid var(--green);
+
   box-shadow:
     0 0 22px rgba(22,214,106,.2),
     0 0 55px rgba(22,214,106,.1);
@@ -367,15 +427,17 @@ button {
 .main-button:hover {
   background: var(--green-light);
   transform: translateY(-4px);
+
   box-shadow:
     0 0 25px rgba(22,214,106,.5),
     0 0 65px rgba(22,214,106,.2);
 }
 
 .secondary-button {
-  color: white;
+  color: #FFFFFF;
   background: rgba(255,255,255,.035);
   border: 1px solid rgba(255,255,255,.17);
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -384,12 +446,11 @@ button {
   border-color: rgba(22,214,106,.65);
   background: rgba(22,214,106,.08);
   transform: translateY(-4px);
-  box-shadow: 0 0 25px rgba(22,214,106,.08);
 }
 
 .button-arrow {
   font-size: 19px;
-  transition: transform .3s ease;
+  transition: .3s ease;
 }
 
 .main-button:hover .button-arrow,
@@ -397,17 +458,17 @@ button {
   transform: translate(3px, -3px);
 }
 
-/* =========================
-   INFORMAÇÕES
-========================= */
+/* INFORMAÇÕES */
 
 .info-items {
   width: 100%;
+
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+
   margin-top: 48px;
 }
 
@@ -416,15 +477,21 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
+
   min-height: 48px;
   padding: 0 19px;
+
   border-radius: 40px;
+
   background: rgba(255,255,255,.035);
   border: 1px solid rgba(255,255,255,.105);
+
   color: #B7C0C4;
   font-size: 12px;
+
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+
   transition: .3s ease;
 }
 
@@ -434,25 +501,24 @@ button {
 }
 
 .info-pill strong {
-  color: white;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
 .info-icon {
-  color: var(--green);
+  color: var(--green-light);
   font-size: 17px;
   font-weight: 800;
 }
 
-/* =========================
-   INDICADOR DE ROLAGEM
-========================= */
+/* INDICADOR */
 
 .scroll-indicator {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+
   margin-top: 43px;
 }
 
@@ -466,11 +532,13 @@ button {
 .scroll-line {
   width: 1px;
   height: 32px;
+
   background: linear-gradient(
     to bottom,
     var(--green),
     transparent
   );
+
   animation: scrollMove 1.8s ease-in-out infinite;
 }
 
@@ -479,15 +547,14 @@ button {
     transform: scaleY(.6);
     opacity: .5;
   }
+
   50% {
     transform: scaleY(1);
     opacity: 1;
   }
 }
 
-/* =========================
-   ANIMAÇÕES DE ENTRADA
-========================= */
+/* ENTRADA DOS ELEMENTOS */
 
 .reveal {
   opacity: 0;
@@ -518,30 +585,38 @@ button {
   }
 }
 
-/* =========================
-   NOTIFICAÇÃO
-========================= */
+/* NOTIFICAÇÃO */
 
 .toast {
   position: fixed;
   z-index: 20;
+
   left: 50%;
   bottom: 25px;
+
   width: max-content;
   max-width: calc(100% - 35px);
+
   padding: 15px 22px;
+
   border: 1px solid rgba(22,214,106,.4);
   border-radius: 15px;
+
   background: rgba(13,22,17,.96);
-  color: white;
+  color: #FFFFFF;
+
   font-size: 13px;
   text-align: center;
+
   box-shadow: 0 0 35px rgba(22,214,106,.12);
+
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
+
   opacity: 0;
   transform: translate(-50%, 20px);
   pointer-events: none;
+
   transition: .3s ease;
 }
 
@@ -550,9 +625,7 @@ button {
   transform: translate(-50%, 0);
 }
 
-/* =========================
-   TABLETS
-========================= */
+/* TABLETS */
 
 @media (max-width: 800px) {
   .hero-heading h1 {
@@ -568,15 +641,9 @@ button {
   }
 }
 
-/* =========================
-   CELULARES
-========================= */
+/* CELULARES */
 
 @media (max-width: 600px) {
-
-  .hero {
-    min-height: 100svh;
-  }
 
   .promo-bar {
     padding: 11px 12px;
@@ -595,14 +662,15 @@ button {
     flex: 1;
     text-align: left;
     gap: 3px;
+    min-width: 0;
   }
 
   .promo-text strong {
     font-size: 8px;
-    letter-spacing: 1px;
+    letter-spacing: .8px;
   }
 
-  .promo-text span {
+  .promo-text > span {
     font-size: 11px;
   }
 
@@ -610,12 +678,15 @@ button {
     font-size: 9px;
   }
 
-  .promo-button {
-    padding: 10px 12px;
-    margin-left: 0;
-    gap: 6px;
+  .promo-cta {
+    margin-left: 5px;
+    gap: 5px;
     font-size: 10px;
-    white-space: nowrap;
+    letter-spacing: .2px;
+  }
+
+  .promo-arrow {
+    font-size: 15px;
   }
 
   .hero-content {
@@ -724,18 +795,19 @@ button {
   }
 }
 
-/* =========================
-   CELULARES PEQUENOS
-========================= */
+/* CELULARES PEQUENOS */
 
 @media (max-width: 370px) {
 
-  .promo-text span {
+  .promo-text strong {
+    font-size: 7px;
+  }
+
+  .promo-text > span {
     font-size: 10px;
   }
 
-  .promo-button {
-    padding: 9px 10px;
+  .promo-cta {
     font-size: 9px;
   }
 
@@ -753,9 +825,7 @@ button {
   }
 }
 
-/* =========================
-   ACESSIBILIDADE
-========================= */
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
   *,

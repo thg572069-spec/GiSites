@@ -1,4 +1,3 @@
-
 :root {
   --white: #f7f7f5;
   --pure-white: #fff;
@@ -302,339 +301,6 @@ button, a {
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
-}
-
-/* NOTEBOOK E CELULAR */
-
-.device-showcase {
-  min-height: 470px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  isolation: isolate;
-}
-
-.device-glow {
-  position: absolute;
-  z-index: -1;
-  width: 390px;
-  height: 390px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d5d5cf 0%, rgba(229,229,225,.15) 65%, transparent 72%);
-}
-
-.laptop {
-  position: absolute;
-  width: min(510px, 94%);
-  left: 2%;
-  top: 85px;
-  animation: laptopFloat 6s ease-in-out infinite;
-}
-
-.laptop-screen {
-  position: relative;
-  padding: 13px 13px 12px;
-  background: #171717;
-  border: 2px solid #555;
-  border-radius: 13px 13px 5px 5px;
-  box-shadow: 0 30px 55px rgba(0,0,0,.22);
-}
-
-.laptop-camera {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: #777;
-  border-radius: 50%;
-  top: 4px;
-  left: 50%;
-}
-
-.device-browser-bar {
-  height: 25px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 9px;
-  background: #deded9;
-  color: #555;
-  border-radius: 4px 4px 0 0;
-  font-size: 8px;
-}
-
-.device-browser-bar span {
-  color: #555;
-  letter-spacing: 2px;
-}
-
-.device-browser-bar small {
-  flex: 1;
-  text-align: center;
-  color: #777;
-}
-
-.device-website {
-  min-height: 255px;
-  position: relative;
-  overflow: hidden;
-  padding: 17px 22px;
-  color: white;
-  background:
-    linear-gradient(115deg, rgba(0,0,0,.88), rgba(35,35,35,.73)),
-    repeating-linear-gradient(135deg, #555 0 1px, #252525 1px 7px);
-}
-
-.device-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 8px;
-}
-
-.device-nav strong {
-  font-family: var(--display);
-  font-size: 16px;
-}
-
-.device-nav strong span,
-.phone-nav strong span {
-  color: #aaa;
-}
-
-.device-nav small {
-  font-size: 7px;
-  letter-spacing: 1px;
-}
-
-.device-hero-content {
-  margin-top: 37px;
-}
-
-.device-hero-content > span {
-  color: #bbb;
-  font-size: 7px;
-  letter-spacing: 2px;
-}
-
-.device-hero-content h2 {
-  margin: 12px 0 8px;
-  font-family: var(--display);
-  font-size: clamp(20px, 2.7vw, 31px);
-  line-height: 1.1;
-  letter-spacing: -1px;
-}
-
-.device-hero-content p {
-  color: #ccc;
-  font-size: 8px;
-}
-
-.device-hero-content b {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 8px 11px;
-  border: 1px solid #aaa;
-  font-size: 7px;
-  letter-spacing: 1px;
-}
-
-.device-website-footer {
-  position: absolute;
-  bottom: 12px;
-  left: 22px;
-  right: 22px;
-  display: flex;
-  justify-content: space-between;
-  color: #aaa;
-  font-size: 6px;
-  letter-spacing: 1px;
-}
-
-.laptop-base {
-  position: relative;
-  width: 110%;
-  height: 13px;
-  margin-left: -5%;
-  background: linear-gradient(#c9c9c9, #777);
-  border-radius: 2px 2px 50% 50%;
-  box-shadow: 0 12px 18px rgba(0,0,0,.16);
-}
-
-.laptop-notch {
-  width: 18%;
-  height: 4px;
-  margin: auto;
-  background: #888;
-  border-radius: 0 0 6px 6px;
-}
-
-.phone {
-  position: absolute;
-  z-index: 4;
-  width: 133px;
-  right: 1%;
-  top: 160px;
-  padding: 5px;
-  background: #171717;
-  border: 2px solid #777;
-  border-radius: 23px;
-  box-shadow: 0 25px 45px rgba(0,0,0,.3);
-  animation: phoneFloat 5s ease-in-out infinite;
-}
-
-.phone-frame {
-  position: relative;
-  overflow: hidden;
-  min-height: 245px;
-  background: white;
-  border-radius: 17px;
-}
-
-.phone-camera {
-  position: absolute;
-  z-index: 2;
-  top: 5px;
-  left: 50%;
-  width: 34px;
-  height: 8px;
-  transform: translateX(-50%);
-  background: #171717;
-  border-radius: 8px;
-}
-
-.phone-screen {
-  color: #111;
-  padding: 18px 8px 10px;
-}
-
-.phone-status {
-  display: flex;
-  justify-content: space-between;
-  font-size: 6px;
-  font-weight: 800;
-}
-
-.phone-nav {
-  display: flex;
-  justify-content: space-between;
-  margin: 15px 0 10px;
-  font-size: 8px;
-}
-
-.phone-nav strong {
-  font-family: var(--display);
-}
-
-.phone-image {
-  min-height: 125px;
-  padding: 14px 9px;
-  color: white;
-  background: linear-gradient(145deg, #111, #555);
-}
-
-.phone-image span {
-  font-size: 5px;
-  letter-spacing: 1px;
-}
-
-.phone-image h3 {
-  margin: 10px 0 6px;
-  font-family: var(--display);
-  font-size: 18px;
-  line-height: 1.05;
-}
-
-.phone-image p {
-  font-size: 6px;
-  color: #ddd;
-}
-
-.phone-image b {
-  display: inline-block;
-  margin-top: 9px;
-  font-size: 6px;
-}
-
-.phone-content {
-  padding: 10px 5px;
-}
-
-.phone-content small {
-  display: block;
-  color: #777;
-  font-size: 5px;
-  letter-spacing: 1px;
-}
-
-.phone-content strong {
-  display: block;
-  margin-top: 6px;
-  font-family: var(--display);
-  font-size: 13px;
-  line-height: 1.1;
-}
-
-.phone-lines {
-  height: 3px;
-  margin-top: 9px;
-  background: #ddd;
-  border-radius: 4px;
-}
-
-.phone-lines.short {
-  width: 65%;
-  margin-top: 5px;
-}
-
-.device-tag {
-  position: absolute;
-  z-index: 5;
-  padding: 12px 15px;
-  border: 1px solid rgba(0,0,0,.08);
-  border-radius: 7px;
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 12px 30px rgba(0,0,0,.08);
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.device-tag span {
-  margin-right: 6px;
-  font-size: 14px;
-}
-
-.device-tag-one {
-  left: 0;
-  top: 48px;
-}
-
-.device-tag-two {
-  right: 0;
-  bottom: 42px;
-}
-
-.device-decoration {
-  position: absolute;
-  z-index: -1;
-  right: 3%;
-  bottom: -35px;
-  color: rgba(0,0,0,.035);
-  font-family: var(--display);
-  font-size: 170px;
-  font-weight: 800;
-}
-
-/* ANIMAÇÕES DOS APARELHOS */
-
-@keyframes laptopFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-@keyframes phoneFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
 }
 
 /* SEÇÕES */
@@ -1300,9 +966,7 @@ button, a {
   font-size: 9px;
 }
 
-/* =====================================
-   RESPONSIVIDADE PARA TABLETS
-===================================== */
+/* RESPONSIVIDADE PARA TABLETS */
 
 @media (min-width: 721px) and (max-width: 950px) {
 
@@ -1332,79 +996,6 @@ button, a {
     letter-spacing: -2.5px;
   }
 
-  .device-showcase {
-    width: 100%;
-    min-height: 390px;
-  }
-
-  .device-glow {
-    width: 300px;
-    height: 300px;
-  }
-
-  .laptop {
-    width: 100%;
-    left: 0;
-    top: 95px;
-  }
-
-  .laptop-screen {
-    padding: 10px;
-  }
-
-  .device-website {
-    min-height: 205px;
-    padding: 14px;
-  }
-
-  .device-hero-content {
-    margin-top: 25px;
-  }
-
-  .device-hero-content h2 {
-    font-size: clamp(17px, 2.5vw, 24px);
-  }
-
-  .phone {
-    width: 100px;
-    right: 0;
-    top: 150px;
-    padding: 4px;
-    border-radius: 19px;
-  }
-
-  .phone-frame {
-    min-height: 205px;
-  }
-
-  .phone-image {
-    min-height: 100px;
-    padding: 10px 7px;
-  }
-
-  .phone-image h3 {
-    font-size: 14px;
-  }
-
-  .phone-content strong {
-    font-size: 11px;
-  }
-
-  .device-tag {
-    padding: 9px 10px;
-    font-size: 8px;
-  }
-
-  .device-tag-one {
-    top: 45px;
-    left: 0;
-  }
-
-  .device-tag-two {
-    right: 0;
-    bottom: 20px;
-  }
-
   .benefits {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1432,9 +1023,7 @@ button, a {
   }
 }
 
-/* =====================================
-   RESPONSIVIDADE PARA CELULARES
-===================================== */
+/* RESPONSIVIDADE PARA CELULARES */
 
 @media (max-width: 720px) {
 
@@ -1524,122 +1113,6 @@ button, a {
   .hero-note {
     margin-top: 25px;
     font-size: 10px;
-  }
-
-  /* APARELHOS NO CELULAR */
-
-  .device-showcase {
-    width: 100%;
-    min-height: 315px;
-    margin: 15px 0 0;
-  }
-
-  .device-glow {
-    width: 250px;
-    height: 250px;
-  }
-
-  .laptop {
-    width: 88%;
-    left: 0;
-    top: 68px;
-  }
-
-  .laptop-screen {
-    padding: 8px;
-    border-radius: 11px 11px 4px 4px;
-  }
-
-  .device-browser-bar {
-    height: 20px;
-  }
-
-  .device-website {
-    min-height: 180px;
-    padding: 12px;
-  }
-
-  .device-nav strong {
-    font-size: 13px;
-  }
-
-  .device-hero-content {
-    margin-top: 23px;
-  }
-
-  .device-hero-content h2 {
-    font-size: clamp(17px, 5vw, 22px);
-  }
-
-  .device-hero-content p {
-    font-size: 7px;
-  }
-
-  .device-website-footer {
-    left: 12px;
-    right: 12px;
-    bottom: 8px;
-  }
-
-  .laptop-base {
-    height: 10px;
-  }
-
-  .phone {
-    width: 94px;
-    right: 0;
-    top: 125px;
-    padding: 4px;
-    border-radius: 18px;
-  }
-
-  .phone-frame {
-    min-height: 195px;
-    border-radius: 14px;
-  }
-
-  .phone-screen {
-    padding: 16px 6px 8px;
-  }
-
-  .phone-nav {
-    margin: 12px 0 8px;
-  }
-
-  .phone-image {
-    min-height: 95px;
-    padding: 10px 7px;
-  }
-
-  .phone-image h3 {
-    font-size: 13px;
-  }
-
-  .phone-content {
-    padding: 8px 4px;
-  }
-
-  .phone-content strong {
-    font-size: 10px;
-  }
-
-  .device-tag {
-    padding: 8px 9px;
-    font-size: 7px;
-  }
-
-  .device-tag-one {
-    top: 25px;
-    left: 0;
-  }
-
-  .device-tag-two {
-    right: 0;
-    bottom: 8px;
-  }
-
-  .device-decoration {
-    font-size: 100px;
   }
 
   .hero-foot {
@@ -1797,47 +1270,253 @@ button, a {
     font-size: 39px;
   }
 
-  .device-showcase {
-    min-height: 285px;
-  }
-
-  .laptop {
-    width: 86%;
-    top: 65px;
-  }
-
-  .phone {
-    width: 86px;
-    top: 116px;
-  }
-
-  .phone-frame {
-    min-height: 185px;
-  }
-
-  .phone-image {
-    min-height: 88px;
-  }
-
-  .device-tag {
-    font-size: 7px;
-    padding: 7px 8px;
-  }
-
-  .device-tag-one {
-    top: 22px;
-  }
-
-  .device-tag-two {
-    bottom: 5px;
-  }
-
   .heading h2 {
     font-size: 33px;
   }
 
   .benefit-card {
     min-height: 245px;
+  }
+}
+
+/* =====================================
+   VITRINE CINEMATOGRÁFICA GISITES
+===================================== */
+
+.hero-gallery {
+  position: relative;
+  width: 100%;
+  min-height: 470px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: #171717;
+  box-shadow: 0 30px 70px rgba(0,0,0,.16);
+}
+
+.gallery-slides {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.gallery-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  animation: galleryChange 25s infinite;
+  transform: scale(1.04);
+}
+
+.slide-1 { animation-delay: 0s; }
+.slide-2 { animation-delay: 5s; }
+.slide-3 { animation-delay: 10s; }
+.slide-4 { animation-delay: 15s; }
+.slide-5 { animation-delay: 20s; }
+
+@keyframes galleryChange {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  17% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  21% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.gallery-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.04),
+    rgba(0,0,0,.08) 35%,
+    rgba(0,0,0,.68)
+  );
+  pointer-events: none;
+}
+
+.gallery-glass {
+  position: absolute;
+  z-index: 2;
+  color: #fff;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.3);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.12),
+    inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+.gallery-glass-main {
+  left: 25px;
+  bottom: 25px;
+  width: min(390px, calc(100% - 50px));
+  padding: 24px;
+  border-radius: 15px;
+}
+
+.gallery-kicker {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.8);
+}
+
+.gallery-glass-main h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(23px, 3vw, 35px);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.gallery-glass-main p {
+  margin-top: 12px;
+  color: rgba(255,255,255,.8);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.gallery-glass-link {
+  display: block;
+  margin-top: 19px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.gallery-glass-tag {
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.gallery-tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px #fff;
+}
+
+.gallery-counter {
+  position: absolute;
+  z-index: 3;
+  right: 25px;
+  bottom: 28px;
+  color: rgba(255,255,255,.8);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.gallery-counter span {
+  color: #fff;
+}
+
+/* GALERIA EM TABLETS */
+
+@media (min-width: 721px) and (max-width: 950px) {
+  .hero-gallery {
+    min-height: 410px;
+  }
+
+  .gallery-glass-main {
+    left: 18px;
+    bottom: 18px;
+    padding: 19px;
+    width: calc(100% - 36px);
+  }
+
+  .gallery-glass-main h2 {
+    font-size: 27px;
+  }
+
+  .gallery-glass-tag {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+/* GALERIA EM CELULARES */
+
+@media (max-width: 720px) {
+  .hero-gallery {
+    width: 100%;
+    min-height: 340px;
+    margin: 15px 0 0;
+    border-radius: 14px;
+  }
+
+  .gallery-glass-main {
+    left: 13px;
+    bottom: 13px;
+    width: calc(100% - 26px);
+    padding: 17px;
+    border-radius: 11px;
+  }
+
+  .gallery-glass-main h2 {
+    font-size: 27px;
+  }
+
+  .gallery-glass-main p {
+    font-size: 10px;
+  }
+
+  .gallery-glass-tag {
+    top: 13px;
+    right: 13px;
+    padding: 10px 12px;
+    font-size: 7px;
+  }
+
+  .gallery-counter {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-gallery {
+    min-height: 300px;
+  }
+
+  .gallery-glass-main h2 {
+    font-size: 24px;
   }
 }
 
@@ -1851,5 +1530,14 @@ button, a {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .gallery-slide {
+    animation: none;
+    opacity: 0;
+  }
+
+  .gallery-slide:first-child {
+    opacity: 1;
   }
 }

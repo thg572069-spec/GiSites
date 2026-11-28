@@ -4,15 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080B0D">
-
-  <meta name="description" content="GiSites: sites profissionais para apresentar seu negócio, transmitir confiança e conquistar novas oportunidades.">
-
+  <meta name="theme-color" content="#16D66A">
+  <meta name="description" content="GiSites — criação de sites profissionais para seu negócio.">
   <title>GiSites — Seu negócio merece ser encontrado</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
@@ -23,7 +20,6 @@
 
   <main class="hero" id="inicio">
 
-    <!-- ILUMINAÇÃO DO FUNDO -->
     <div class="light-effects">
       <div class="light-orb orb-one"></div>
       <div class="light-orb orb-two"></div>
@@ -34,27 +30,34 @@
     <!-- PROMOÇÃO -->
     <div class="promo-bar">
       <div class="promo-content">
-
         <span class="promo-dot"></span>
 
         <div class="promo-text">
-          <strong>PROMOÇÃO ESPECIAL DE DEZEMBRO</strong>
+          <strong>PROMOÇÃO DE DEZEMBRO</strong>
           <span>Landing page a partir de <b>R$ 99,90</b></span>
-          <small>Condição especial até 15 de dezembro</small>
+          <small>No ar em até 5 dias</small>
         </div>
 
         <div class="promo-cta">
-          <span>QUERO AGORA</span>
-          <span class="promo-arrow">↗</span>
+          QUERO AGORA
         </div>
-
       </div>
     </div>
 
-    <!-- PRIMEIRA TELA -->
-    <section class="hero-content">
+    <!-- CABEÇALHO E MENU -->
+    <header class="site-header">
 
-      <!-- LOGO ORIGINAL DO REPOSITÓRIO -->
+      <nav class="navigation" aria-label="Menu principal">
+
+        <a href="#inicio" class="nav-link active">Início</a>
+        <a href="#solucoes" class="nav-link">Soluções</a>
+        <a href="#planos" class="nav-link">Planos</a>
+        <a href="#portfolio" class="nav-link">Portfólio</a>
+        <a href="#contato" class="nav-link">Contato</a>
+
+      </nav>
+
+      <!-- LOGO -->
       <div class="brand-area reveal">
         <img
           src="./IMG_0819.png"
@@ -63,7 +66,11 @@
         >
       </div>
 
-      <!-- APRESENTAÇÃO -->
+    </header>
+
+    <!-- APRESENTAÇÃO PRINCIPAL -->
+    <section class="hero-content">
+
       <div class="hero-heading reveal">
 
         <div class="section-label">
@@ -86,17 +93,15 @@
 
       </div>
 
-      <!-- AÇÕES PRINCIPAIS -->
+      <!-- BOTÕES -->
       <div class="hero-actions reveal">
 
         <a href="#planos" class="main-button">
           Escolher plano
-          <span class="button-arrow">↗</span>
         </a>
 
         <a href="#contato" class="secondary-button">
           Fale conosco
-          <span class="button-arrow">↗</span>
         </a>
 
       </div>
@@ -121,7 +126,6 @@
 
       </div>
 
-      <!-- INDICADOR -->
       <div class="scroll-indicator">
         <span>DESCUBRA A GI SITES</span>
         <div class="scroll-line"></div>
@@ -129,7 +133,6 @@
 
     </section>
 
-    <!-- AVISOS -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   </main>

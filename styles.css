@@ -1,7 +1,7 @@
 
 :root {
   --white: #f7f7f5;
-  --pure-white: #ffffff;
+  --pure-white: #fff;
   --cement: #e5e5e1;
   --cement-dark: #c9c9c2;
   --black: #101010;
@@ -48,12 +48,15 @@ button, a {
   margin-inline: auto;
 }
 
+/* CABEÇALHO */
+
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247,247,245,.88);
+  background: rgba(247,247,245,.92);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -78,12 +81,12 @@ button, a {
 .brand-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   background: var(--black);
   color: white;
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .brand-icon span {
@@ -279,6 +282,7 @@ button, a {
 .mini-mark {
   display: grid;
   place-items: center;
+  flex: 0 0 38px;
   width: 38px;
   height: 38px;
   border: 1px solid var(--cement-dark);
@@ -589,7 +593,7 @@ button, a {
   padding: 12px 15px;
   border: 1px solid rgba(0,0,0,.08);
   border-radius: 7px;
-  background: rgba(255,255,255,.92);
+  background: rgba(255,255,255,.94);
   box-shadow: 0 12px 30px rgba(0,0,0,.08);
   font-size: 10px;
   font-weight: 700;
@@ -619,6 +623,18 @@ button, a {
   font-family: var(--display);
   font-size: 170px;
   font-weight: 800;
+}
+
+/* ANIMAÇÕES DOS APARELHOS */
+
+@keyframes laptopFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 /* SEÇÕES */
@@ -1284,7 +1300,7 @@ button, a {
   font-size: 9px;
 }
 
-/* RESPONSIVIDADE */
+/* TABLETS */
 
 @media (max-width: 950px) {
   .menu { gap: 15px; }
@@ -1296,14 +1312,39 @@ button, a {
   .care-grid { grid-template-columns: 65px 1fr 190px; gap: 20px; }
 }
 
+/* CELULARES */
+
 @media (max-width: 720px) {
-  .container { width: min(100% - 36px, 540px); }
-  .nav { min-height: 70px; }
-  .menu-toggle { display: block; z-index: 102; }
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .container {
+    width: min(100% - 36px, 540px);
+  }
+
+  .nav {
+    min-height: 68px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-toggle {
+    display: block;
+    z-index: 102;
+  }
+
   .menu {
     position: absolute;
     display: none;
-    top: 70px;
+    top: 68px;
     left: 0;
     right: 0;
     padding: 22px;
@@ -1313,62 +1354,326 @@ button, a {
     background: #f7f7f5;
     border-bottom: 1px solid var(--line);
   }
-  .menu.open { display: flex; }
-  .menu a { padding: 14px 5px; font-size: 13px; }
-  .menu .nav-button { text-align: center; margin-top: 10px; }
 
-  .hero { padding-top: 65px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 5px; }
-  .hero h1 { font-size: clamp(43px, 12vw, 59px); letter-spacing: -2.5px; }
-  .hero-copy > p { font-size: 14px; }
-  .hero-note { margin-top: 30px; }
-  .device-showcase { min-height: 370px; margin: 5px -10px 0; transform: scale(.94); }
-  .laptop { width: 91%; left: 0; top: 75px; }
-  .phone { width: 112px; right: 0; top: 145px; }
-  .phone-frame { min-height: 215px; }
-  .phone-image { min-height: 105px; }
-  .device-tag { font-size: 8px; padding: 9px 10px; }
-  .device-tag-one { top: 35px; }
-  .device-tag-two { bottom: 20px; }
-  .hero-foot { font-size: 7px; letter-spacing: .7px; }
+  .menu.open {
+    display: flex;
+  }
 
-  .section { padding: 78px 0; }
-  .heading { margin-bottom: 35px; }
-  .heading h2 { font-size: 39px; letter-spacing: -2px; }
-  .benefits { gap: 10px; }
-  .benefit-card { min-height: 245px; padding: 20px 15px; }
-  .benefit-card h3 { font-size: 15px; }
-  .benefit-card p { font-size: 11px; }
+  .menu a {
+    padding: 14px 5px;
+    font-size: 13px;
+  }
 
-  .manifesto { padding: 85px 0; }
-  .manifesto h2 { font-size: 43px; letter-spacing: -2px; }
-  .watermark { font-size: 170px; bottom: -55px; }
+  .menu .nav-button {
+    text-align: center;
+    margin-top: 10px;
+  }
 
-  .plan-grid { grid-template-columns: 1fr; gap: 22px; }
-  .plan-card.popular { transform: none; }
-  .plan-card.popular:hover { transform: translateY(-6px); }
+  .hero {
+    min-height: 0;
+    padding: 48px 0 22px;
+  }
 
-  .process-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
-  .process-grid .heading { position: static; }
-  .steps article { grid-template-columns: 30px 1fr 20px; gap: 12px; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+  }
 
-  .care-section { padding: 70px 0; }
-  .care-grid { grid-template-columns: 55px 1fr; }
-  .care-symbol { width: 52px; height: 52px; font-size: 28px; }
-  .care-grid aside { grid-column: 1 / -1; }
+  .hero h1 {
+    margin: 19px 0 16px;
+    font-size: clamp(40px, 10.5vw, 54px);
+    letter-spacing: -2.5px;
+  }
 
-  .form { padding: 23px 19px; }
-  .footer-top { align-items: flex-start; flex-wrap: wrap; }
-  .footer-top p { order: 3; width: 100%; }
-  .footer-bottom { flex-direction: column; }
+  .hero-copy > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 23px;
+  }
+
+  .hero-note {
+    margin-top: 25px;
+    font-size: 10px;
+  }
+
+  .device-showcase {
+    width: 100%;
+    min-height: 305px;
+    margin: 12px 0 0;
+    transform: none;
+  }
+
+  .device-glow {
+    width: 270px;
+    height: 270px;
+  }
+
+  .laptop {
+    width: 91%;
+    left: 0;
+    top: 66px;
+  }
+
+  .laptop-screen {
+    padding: 9px 9px 8px;
+  }
+
+  .device-website {
+    min-height: 190px;
+    padding: 13px 15px;
+  }
+
+  .device-hero-content {
+    margin-top: 25px;
+  }
+
+  .device-hero-content h2 {
+    font-size: clamp(17px, 5vw, 23px);
+  }
+
+  .device-website-footer {
+    left: 15px;
+    right: 15px;
+    bottom: 9px;
+  }
+
+  .phone {
+    width: 104px;
+    right: 0;
+    top: 120px;
+    border-radius: 20px;
+  }
+
+  .phone-frame {
+    min-height: 205px;
+    border-radius: 15px;
+  }
+
+  .phone-screen {
+    padding: 17px 7px 8px;
+  }
+
+  .phone-image {
+    min-height: 100px;
+    padding: 11px 7px;
+  }
+
+  .phone-image h3 {
+    font-size: 15px;
+  }
+
+  .phone-content strong {
+    font-size: 11px;
+  }
+
+  .device-tag {
+    padding: 8px 10px;
+    font-size: 8px;
+  }
+
+  .device-tag-one {
+    top: 27px;
+    left: 0;
+  }
+
+  .device-tag-two {
+    right: 0;
+    bottom: 12px;
+  }
+
+  .hero-foot {
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 15px;
+    font-size: 7px;
+    letter-spacing: .6px;
+  }
+
+  .hero-foot span {
+    max-width: 48%;
+  }
+
+  .hero-foot span:last-child {
+    text-align: right;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .heading {
+    margin-bottom: 35px;
+  }
+
+  .heading h2 {
+    font-size: 36px;
+    letter-spacing: -2px;
+  }
+
+  .heading > p {
+    font-size: 13px;
+  }
+
+  .benefits {
+    gap: 10px;
+  }
+
+  .benefit-card {
+    min-height: 230px;
+    padding: 19px 14px;
+  }
+
+  .benefit-card h3 {
+    font-size: 14px;
+  }
+
+  .benefit-card p {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .benefit-icon {
+    margin-bottom: 25px;
+  }
+
+  .manifesto {
+    padding: 78px 0;
+  }
+
+  .manifesto h2 {
+    font-size: 39px;
+    letter-spacing: -2px;
+  }
+
+  .manifesto p {
+    font-size: 13px;
+  }
+
+  .watermark {
+    font-size: 150px;
+    bottom: -45px;
+  }
+
+  .plan-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .plan-card.popular {
+    transform: none;
+  }
+
+  .plan-card.popular:hover {
+    transform: translateY(-6px);
+  }
+
+  .process-grid,
+  .faq-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .process-grid .heading {
+    position: static;
+  }
+
+  .steps article {
+    grid-template-columns: 30px 1fr 20px;
+    gap: 12px;
+  }
+
+  .care-section {
+    padding: 65px 0;
+  }
+
+  .care-grid {
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+  }
+
+  .care-symbol {
+    width: 46px;
+    height: 46px;
+    font-size: 25px;
+  }
+
+  .care-grid aside {
+    grid-column: 1 / -1;
+  }
+
+  .form {
+    padding: 23px 19px;
+  }
+
+  .footer-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .footer-top p {
+    order: 3;
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 390px) {
-  .container { width: calc(100% - 28px); }
-  .hero h1 { font-size: 40px; }
-  .actions { align-items: flex-start; flex-direction: column; gap: 17px; }
-  .device-showcase { transform: scale(.86); margin: -8px -25px; }
-  .benefit-card { min-height: 260px; }
-  .benefit-card p { font-size: 10px; }
-  .heading h2 { font-size: 34px; }
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .device-showcase {
+    min-height: 275px;
+  }
+
+  .laptop {
+    width: 92%;
+    top: 62px;
+  }
+
+  .phone {
+    width: 96px;
+    top: 112px;
+  }
+
+  .device-tag {
+    font-size: 7px;
+    padding: 7px 8px;
+  }
+
+  .heading h2 {
+    font-size: 33px;
+  }
+
+  .benefit-card {
+    min-height: 245px;
+  }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

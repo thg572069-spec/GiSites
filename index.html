@@ -3,85 +3,39 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16D66A">
-  <meta name="description" content="GiSites — criação de sites profissionais para seu negócio.">
-  <title>GiSites — Seu negócio merece ser encontrado</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080B0D">
+  <title>GiSites | Criação de Sites</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
 
-  <main class="hero" id="inicio">
+  <div class="promo-bar">
+    <span class="promo-label">PROMOÇÃO DE DEZEMBRO</span>
+    <span class="promo-separator"></span>
+    <span class="promo-description">Landing page a partir de R$ 99,90</span>
+    <span class="promo-separator"></span>
+    <span class="promo-deadline">No ar em até 5 dias</span>
+    <span class="promo-cta">QUERO AGORA</span>
+  </div>
 
-    <div class="light-effects">
-      <div class="light-orb orb-one"></div>
-      <div class="light-orb orb-two"></div>
-      <div class="light-orb orb-three"></div>
-      <div class="light-grid"></div>
-    </div>
+  <header class="brand-header">
+    <div class="brand-glow"></div>
+    <img src="./IMG_0819.png" alt="GiSites" class="logo">
+  </header>
 
-    <!-- PROMOÇÃO -->
-    <div class="promo-bar">
-      <div class="promo-content">
-        <span class="promo-dot"></span>
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
 
-        <div class="promo-text">
-          <strong>PROMOÇÃO DE DEZEMBRO</strong>
-          <span>Landing page a partir de <b>R$ 99,90</b></span>
-          <small>No ar em até 5 dias</small>
-        </div>
-
-        <div class="promo-cta">
-          QUERO AGORA
-        </div>
-      </div>
-    </div>
-
-    <!-- CABEÇALHO E MENU -->
-    <header class="site-header">
-
-      <nav class="navigation" aria-label="Menu principal">
-
-        <a href="#inicio" class="nav-link active">Início</a>
-        <a href="#solucoes" class="nav-link">Soluções</a>
-        <a href="#planos" class="nav-link">Planos</a>
-        <a href="#portfolio" class="nav-link">Portfólio</a>
-        <a href="#contato" class="nav-link">Contato</a>
-
-      </nav>
-
-      <!-- LOGO -->
-      <div class="brand-area reveal">
-        <img
-          src="./IMG_0819.png"
-          alt="GiSites"
-          class="brand-logo"
-        >
-      </div>
-
-    </header>
-
-    <!-- APRESENTAÇÃO PRINCIPAL -->
-    <section class="hero-content">
-
-      <div class="hero-heading reveal">
-
-        <div class="section-label">
-          <span class="label-line"></span>
+        <div class="eyebrow">
+          <span class="status-dot"></span>
           SUA PRESENÇA DIGITAL COMEÇA AQUI
-          <span class="label-line"></span>
         </div>
 
         <h1>
-          Quantos clientes<br>
-          o seu site pode<br>
+          Quantos clientes o seu site pode
           <span>te trazer?</span>
         </h1>
 
@@ -91,51 +45,57 @@
           e facilite o contato de quem procura exatamente o que você oferece.
         </p>
 
-      </div>
-
-      <!-- BOTÕES -->
-      <div class="hero-actions reveal">
-
-        <a href="#planos" class="main-button">
-          Escolher plano
-        </a>
-
-        <a href="#contato" class="secondary-button">
-          Fale conosco
-        </a>
-
-      </div>
-
-      <!-- INFORMAÇÕES -->
-      <div class="info-items reveal">
-
-        <div class="info-pill">
-          <span class="info-icon">R$</span>
-          <span>Landing page a partir de <strong>R$ 99,90</strong></span>
+        <div class="hero-actions">
+          <a href="#planos" class="button-primary">Escolher plano</a>
+          <a href="#contato" class="button-secondary">Fale conosco</a>
         </div>
 
-        <div class="info-pill">
-          <span class="info-icon">◷</span>
-          <span>No ar em até <strong>5 dias</strong></span>
-        </div>
-
-        <div class="info-pill">
-          <span class="info-icon">✓</span>
-          <span>Escopo e preço fechados antes de começar</span>
+        <div class="benefits">
+          <div class="benefit">
+            <span class="benefit-dot"></span>
+            Landing page a partir de R$ 99,90
+          </div>
+          <div class="benefit">
+            <span class="benefit-dot"></span>
+            No ar em até 5 dias
+          </div>
+          <div class="benefit">
+            <span class="benefit-dot"></span>
+            Preço definido antes de começar
+          </div>
         </div>
 
       </div>
 
       <div class="scroll-indicator">
-        <span>DESCUBRA A GI SITES</span>
-        <div class="scroll-line"></div>
+        <span></span>
+        <p>DESCUBRA AS POSSIBILIDADES</p>
       </div>
-
     </section>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="next-section" id="solucoes">
+      <span class="section-kicker">GI SITES</span>
+      <h2>Seu negócio merece uma presença digital de verdade.</h2>
+      <p>Conheça nossas soluções e descubra o site ideal para o seu projeto.</p>
+    </section>
 
+    <section class="next-section" id="planos">
+      <span class="section-kicker">NOSSOS PLANOS</span>
+      <h2>Escolha a solução ideal para seu negócio.</h2>
+      <p>Em breve, você poderá conhecer todos os detalhes dos nossos planos.</p>
+    </section>
+
+    <section class="next-section" id="contato">
+      <span class="section-kicker">CONTATO</span>
+      <h2>Vamos tirar seu projeto do papel?</h2>
+      <p>Entre em contato e conte o que você deseja construir.</p>
+    </section>
   </main>
 
+  <footer>
+    <p>© 2026 GiSites. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./script.js"></script>
 </body>
 </html>

@@ -1677,3 +1677,140 @@ button, a {
     transition-duration: .01ms !important;
   }
 }
+
+/* =====================================
+   GISITES — AJUSTE FINO DOS DISPOSITIVOS
+   TABLETS E CELULARES
+===================================== */
+
+/* TABLETS */
+@media (min-width: 721px) and (max-width: 950px) {
+
+  .device-showcase {
+    min-height: 370px;
+    transform: scale(.91);
+    transform-origin: center center;
+  }
+
+  .laptop {
+    width: 90%;
+    left: 0;
+    top: 85px;
+  }
+
+  .phone {
+    width: 105px;
+    right: 0;
+    top: 145px;
+  }
+
+  .device-tag-one {
+    left: 0;
+    top: 45px;
+  }
+
+  .device-tag-two {
+    right: 0;
+    bottom: 25px;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 720px) {
+
+  .device-showcase {
+    min-height: 275px;
+    margin-top: 18px;
+    transform: none;
+  }
+
+  .laptop {
+    width: 85%;
+    left: 0;
+    top: 65px;
+  }
+
+  .laptop-screen {
+    padding: 8px;
+  }
+
+  .device-website {
+    min-height: 175px;
+    padding: 12px;
+  }
+
+  .device-hero-content {
+    margin-top: 20px;
+  }
+
+  .device-hero-content h2 {
+    font-size: 18px;
+  }
+
+  .phone {
+    width: 88px;
+    right: 0;
+    top: 112px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+
+  .phone-frame {
+    min-height: 180px;
+    border-radius: 14px;
+  }
+
+  .phone-image {
+    min-height: 90px;
+    padding: 9px 6px;
+  }
+
+  .phone-image h3 {
+    font-size: 13px;
+  }
+
+  .phone-content strong {
+    font-size: 10px;
+  }
+
+  .device-tag {
+    padding: 7px 9px;
+    font-size: 7px;
+  }
+
+  .device-tag-one {
+    top: 25px;
+    left: 0;
+  }
+
+  .device-tag-two {
+    right: 0;
+    bottom: 5px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 390px) {
+
+  .device-showcase {
+    min-height: 250px;
+  }
+
+  .laptop {
+    width: 83%;
+    top: 62px;
+  }
+
+  .phone {
+    width: 82px;
+    top: 105px;
+  }
+
+  .device-tag-one {
+    top: 22px;
+  }
+
+  .device-tag-two {
+    bottom: 3px;
+  }
+}

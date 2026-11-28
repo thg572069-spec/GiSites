@@ -1,348 +1,248 @@
-/* =================================
-   GISITES — NOVA IDENTIDADE VISUAL
-   Branco + cimento + preto
-================================= */
+
+/* IDENTIDADE VISUAL E EFEITOS GI SITES */
 
 :root {
-  --green: #111111;
-  --deep: #080808;
-  --lime: #d8d8d4;
-  --ink: #171717;
-  --muted: #686868;
-  --cement: #e5e5e2;
-  --line: #dededb;
+  --effect-black: #101010;
+  --effect-white: #f7f7f5;
+  --effect-cement: #d8d8d2;
 }
 
-/* NOVA PALETA */
+/* PROGRESSO DA ROLAGEM */
 
-.header {
-  background: rgba(250,250,248,.92);
+.scroll-progress {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--effect-black);
+  transition: width .08s linear;
 }
 
-.brand-icon,
-.menu .nav-button,
-.btn-green,
-.mock-content a,
-.benefits article.featured,
-.contact-note > b {
-  background: #111 !important;
-  color: white !important;
+/* ENTRADA DOS ELEMENTOS */
+
+.js-motion {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.2,.7,.2,1);
 }
 
-.brand-icon span,
-.mock-nav b span {
-  color: #bdbdb9 !important;
+.js-motion.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
+
+.js-motion[data-motion="left"] {
+  transform: translateX(-35px);
+}
+
+.js-motion[data-motion="right"] {
+  transform: translateX(35px);
+}
+
+.js-motion[data-motion="scale"] {
+  transform: scale(.94);
+}
+
+.js-motion[data-motion="left"].is-visible,
+.js-motion[data-motion="right"].is-visible {
+  transform: translateX(0);
+}
+
+.js-motion[data-motion="scale"].is-visible {
+  transform: scale(1);
+}
+
+/* DECORAÇÕES DAS SEÇÕES */
 
 .hero,
-.care,
-.manifesto,
-.footer {
-  background: #090909 !important;
+.benefits-section,
+.plans-section,
+.process-section,
+.faq-section,
+.contact-section {
+  position: relative;
 }
 
-.hero h1 em,
-.manifesto em,
-.care h2 em,
-.hero .eyebrow i,
-.care .eyebrow i {
-  color: #d6d6d2;
-}
-
-.hero .eyebrow i,
-.care .eyebrow i {
-  background: #d6d6d2;
-}
-
-.btn-lime {
-  background: #e4e4e0 !important;
-  color: #111 !important;
-}
-
-.benefit-icon,
-.plan-meta b,
-.price strong,
-.maintenance strong,
-.steps article > b,
-.green-link,
-.faqs summary b,
-.contact h2 em {
-  color: #111 !important;
-}
-
-.plan-card.popular {
-  border-color: #111 !important;
-}
-
-.ribbon {
-  background: #111 !important;
-}
-
-.btn-outline {
-  border-color: #aaa !important;
-  color: #111 !important;
-}
-
-.btn-outline:hover {
-  background: #111 !important;
-  color: white !important;
-}
-
-.maintenance {
-  background: #e8e8e5 !important;
-}
-
-.care-symbol {
-  color: white !important;
-  border-color: #777 !important;
-}
-
-.care aside a {
-  color: #e1e1dc !important;
-}
-
-.footer {
-  border-top: 1px solid #292929;
-}
-
-.mock-content a {
-  background: #111 !important;
-}
-
-.stamp {
-  color: #d7d7d2 !important;
-}
-
-/* DETALHES DECORATIVOS */
-
-.hero {
-  isolation: isolate;
-}
-
-.hero:after {
+.hero::before {
   content: "";
   position: absolute;
-  width: 350px;
-  height: 350px;
-  right: -150px;
-  top: 10%;
-  border: 1px solid #ffffff20;
+  top: 85px;
+  left: -140px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(0,0,0,.07);
   border-radius: 50%;
-  box-shadow:
-    0 0 0 35px #ffffff08,
-    0 0 0 70px #ffffff05;
-  z-index: -1;
   pointer-events: none;
 }
 
-.section {
-  position: relative;
-  overflow: hidden;
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 120px;
+  left: -105px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.section:not(.muted):before {
+.benefits-section::after {
   content: "G.";
   position: absolute;
-  right: -15px;
   top: 25px;
-  font: 800 180px Manrope, sans-serif;
-  color: #111;
-  opacity: .025;
+  right: 3%;
+  color: rgba(0,0,0,.025);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(100px, 18vw, 230px);
+  font-weight: 800;
+  line-height: 1;
   pointer-events: none;
 }
 
-.heading {
-  position: relative;
-}
-
-.heading:after {
+.plans-section::before {
   content: "";
-  display: block;
-  width: 48px;
-  height: 3px;
-  background: #111;
-  margin-top: 24px;
+  position: absolute;
+  top: 70px;
+  right: -110px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(0,0,0,.018),
+    0 0 0 50px rgba(0,0,0,.015);
+  pointer-events: none;
 }
 
-.centered:after {
-  margin-left: auto;
-  margin-right: auto;
+.process-section::after {
+  content: "";
+  position: absolute;
+  bottom: 30px;
+  left: -100px;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.benefits article,
+.contact-section::before {
+  content: "✳";
+  position: absolute;
+  top: 50px;
+  right: 8%;
+  color: rgba(0,0,0,.07);
+  font-size: 80px;
+  pointer-events: none;
+}
+
+/* MOVIMENTO DOS DISPOSITIVOS */
+
+@keyframes laptopFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-1deg);
+  }
+}
+
+@keyframes phoneFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-17px) rotate(2deg);
+  }
+}
+
+/* BRILHO DISCRETO */
+
+.device-glow {
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: .65;
+    transform: scale(.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* CARTÕES E BOTÕES */
+
+.benefit-card,
 .plan-card,
-.form {
+.form,
+.device-tag {
   transition:
     transform .35s ease,
     box-shadow .35s ease,
     border-color .35s ease;
 }
 
-.benefits article:hover,
+.benefit-card:hover,
 .plan-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 20px 45px #00000012;
+  border-color: rgba(0,0,0,.3);
 }
 
-.benefit-icon {
-  transition: transform .35s ease;
+.btn b,
+.btn {
+  transition: transform .25s ease;
 }
 
-.benefits article:hover .benefit-icon {
-  transform: rotate(-10deg) scale(1.12);
+.btn:hover b {
+  transform: translate(3px, -3px);
 }
 
-.browser {
-  transition: transform .5s ease;
+/* DETALHES DE INTERAÇÃO */
+
+.faqs details[open] {
+  animation: faqOpen .3s ease;
 }
 
-.hero-art:hover .browser {
-  transform: rotate(0deg) translateY(-7px);
-}
-
-.float-tag {
-  animation: floatDecoration 5s ease-in-out infinite;
-}
-
-.tag-two {
-  animation-delay: -2.5s;
-}
-
-@keyframes floatDecoration {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-/* APARIÇÃO DOS ELEMENTOS DURANTE A ROLAGEM */
-
-.js-motion .reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition:
-    opacity .8s ease,
-    transform .8s cubic-bezier(.2,.7,.2,1);
-  transition-delay: var(--delay, 0ms);
-}
-
-.js-motion .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.js-motion .reveal-left {
-  opacity: 0;
-  transform: translateX(-35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.js-motion .reveal-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.js-motion .reveal-right {
-  opacity: 0;
-  transform: translateX(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.js-motion .reveal-right.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* MOVIMENTO SUAVE NOS BOTÕES */
-
-.btn,
-.nav-button,
-.plain-link,
-.footer a {
-  transition: all .25s ease;
-}
-
-.btn:hover,
-.nav-button:hover {
-  transform: translateY(-3px);
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #111;
-  outline-offset: 4px;
-}
-
-/* BARRA DE PROGRESSO DA ROLAGEM */
-
-.scroll-progress {
-  position: fixed;
-  z-index: 100;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: #111;
-  pointer-events: none;
-}
-
-/* TRANSIÇÕES ENTRE AS SEÇÕES */
-
-.manifesto {
-  position: relative;
-  overflow: hidden;
-}
-
-.manifesto:before,
-.care:before {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  border: 1px solid #ffffff22;
-  border-radius: 50%;
-  right: -100px;
-  bottom: -160px;
-  box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff05;
-  pointer-events: none;
+@keyframes faqOpen {
+  from {
+    opacity: .5;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .steps article {
-  transition: padding-left .3s ease, background .3s ease;
+  transition: padding-left .3s ease;
 }
 
 .steps article:hover {
   padding-left: 10px;
 }
 
-.form {
-  border-top: 3px solid #111;
+.device-tag-one {
+  animation: tagFloat 5s ease-in-out infinite;
 }
 
-.form:focus-within {
-  box-shadow: 0 20px 55px #00000018;
+.device-tag-two {
+  animation: tagFloat 5s ease-in-out infinite reverse;
 }
 
-/* CELULAR */
-
-@media (max-width: 680px) {
-  .section:not(.muted):before {
-    font-size: 110px;
+@keyframes tagFloat {
+  0%, 100% {
+    transform: translateY(0);
   }
-
-  .hero:after {
-    width: 230px;
-    height: 230px;
-  }
-
-  .float-tag {
-    font-size: 8px;
-  }
-
-  .benefits article:hover,
-  .plan-card:hover {
-    transform: none;
+  50% {
+    transform: translateY(-7px);
   }
 }
 
@@ -350,17 +250,15 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *:before,
-  *:after {
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
 
-  .js-motion .reveal,
-  .js-motion .reveal-left,
-  .js-motion .reveal-right {
+  .js-motion {
     opacity: 1;
     transform: none;
   }

@@ -17,12 +17,46 @@
 
   <script src="script.js" defer></script>
   <script src="effects.js" defer></script>
+
+  <style>
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: auto;
+      height: 46px;
+      max-width: 190px;
+      object-fit: contain;
+    }
+
+    .footer-brand .brand-logo {
+      height: 42px;
+    }
+
+    @media (max-width: 600px) {
+      .brand-logo {
+        height: 37px;
+        max-width: 150px;
+      }
+
+      .footer-brand .brand-logo {
+        height: 35px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="header">
   <div class="container nav">
-    <a class="brand" href="#inicio"><span class="brand-icon">G<span>.</span></span> GiSites</a>
+    <a class="brand" href="#inicio" aria-label="GiSites - Início">
+      <img src="IMG_0819.png" alt="GiSites" class="brand-logo">
+    </a>
 
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
       <i></i><i></i><i></i>
@@ -40,7 +74,6 @@
 
 <main>
 
-<!-- PRIMEIRA TELA COM FOTOS NO FUNDO E VIDRO FOSCO -->
 <section class="hero hero-fullscreen" id="inicio">
   <div class="hero-background">
     <div class="gallery-slides">
@@ -311,10 +344,13 @@
 
 <footer class="footer">
   <div class="container footer-top">
-    <a class="brand footer-brand" href="#inicio"><span class="brand-icon">G<span>.</span></span> GiSites</a>
+    <a class="brand footer-brand" href="#inicio" aria-label="GiSites - Início">
+      <img src="IMG_0819.png" alt="GiSites" class="brand-logo">
+    </a>
     <p>Ideias que ganham forma.<br>Marcas que deixam sua marca.</p>
     <a href="#inicio">VOLTAR AO TOPO ↑</a>
   </div>
+
   <div class="container footer-bottom">
     <span>© <span id="year"></span> GiSites. Todos os direitos reservados.</span>
     <span>FEITO PARA SUA MARCA IR MAIS LONGE.</span>

@@ -1,265 +1,68 @@
 
-/* IDENTIDADE VISUAL E EFEITOS GI SITES */
+/* =========================================
+   GISITES — SISTEMA DE ANIMAÇÕES
+   Versão corrigida para evitar tela branca
+========================================= */
 
-:root {
-  --effect-black: #101010;
-  --effect-white: #f7f7f5;
-  --effect-cement: #d8d8d2;
+// Seleciona os elementos que terão animação
+const animatedElements = document.querySelectorAll(
+  ".heading, .benefits article, .plan-card, .steps article, .care-grid, .faqs details, .contact-copy, .form, .manifesto-inner"
+);
+
+// Prepara os elementos para animação
+animatedElements.forEach((element, index) => {
+  element.classList.add("reveal");
+  element.style.setProperty("--delay", `${(index % 4) * 100}ms`);
+});
+
+// Só ativa as animações se o navegador suportar
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -20px 0px"
+  });
+
+  animatedElements.forEach((element) => {
+    observer.observe(element);
+  });
+
+} else {
+  // Se não houver suporte, mostra tudo normalmente
+  animatedElements.forEach((element) => {
+    element.classList.add("visible");
+  });
 }
 
-/* PROGRESSO DA ROLAGEM */
+/* =========================================
+   BARRA DE PROGRESSO DA ROLAGEM
+========================================= */
 
-.scroll-progress {
-  position: fixed;
-  z-index: 9999;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 3px;
-  background: var(--effect-black);
-  transition: width .08s linear;
+const progress = document.createElement("div");
+progress.className = "scroll-progress";
+document.body.appendChild(progress);
+
+function updateProgress() {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progress.style.width = `${percentage}%`;
 }
 
-/* ENTRADA DOS ELEMENTOS */
+window.addEventListener("scroll", updateProgress, {
+  passive: true
+});
 
-.js-motion {
-  opacity: 0;
-  transform: translateY(35px);
-  transition:
-    opacity .8s ease,
-    transform .8s cubic-bezier(.2,.7,.2,1);
-}
+window.addEventListener("resize", updateProgress);
 
-.js-motion.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.js-motion[data-motion="left"] {
-  transform: translateX(-35px);
-}
-
-.js-motion[data-motion="right"] {
-  transform: translateX(35px);
-}
-
-.js-motion[data-motion="scale"] {
-  transform: scale(.94);
-}
-
-.js-motion[data-motion="left"].is-visible,
-.js-motion[data-motion="right"].is-visible {
-  transform: translateX(0);
-}
-
-.js-motion[data-motion="scale"].is-visible {
-  transform: scale(1);
-}
-
-/* DECORAÇÕES DAS SEÇÕES */
-
-.hero,
-.benefits-section,
-.plans-section,
-.process-section,
-.faq-section,
-.contact-section {
-  position: relative;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 85px;
-  left: -140px;
-  width: 260px;
-  height: 260px;
-  border: 1px solid rgba(0,0,0,.07);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  top: 120px;
-  left: -105px;
-  width: 190px;
-  height: 190px;
-  border: 1px solid rgba(0,0,0,.05);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.benefits-section::after {
-  content: "G.";
-  position: absolute;
-  top: 25px;
-  right: 3%;
-  color: rgba(0,0,0,.025);
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(100px, 18vw, 230px);
-  font-weight: 800;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.plans-section::before {
-  content: "";
-  position: absolute;
-  top: 70px;
-  right: -110px;
-  width: 260px;
-  height: 260px;
-  border: 1px solid rgba(0,0,0,.08);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 25px rgba(0,0,0,.018),
-    0 0 0 50px rgba(0,0,0,.015);
-  pointer-events: none;
-}
-
-.process-section::after {
-  content: "";
-  position: absolute;
-  bottom: 30px;
-  left: -100px;
-  width: 200px;
-  height: 200px;
-  border: 1px solid rgba(0,0,0,.06);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.contact-section::before {
-  content: "✳";
-  position: absolute;
-  top: 50px;
-  right: 8%;
-  color: rgba(0,0,0,.07);
-  font-size: 80px;
-  pointer-events: none;
-}
-
-/* MOVIMENTO DOS DISPOSITIVOS */
-
-@keyframes laptopFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(-1deg);
-  }
-}
-
-@keyframes phoneFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(5deg);
-  }
-  50% {
-    transform: translateY(-17px) rotate(2deg);
-  }
-}
-
-/* BRILHO DISCRETO */
-
-.device-glow {
-  animation: glowPulse 5s ease-in-out infinite;
-}
-
-@keyframes glowPulse {
-  0%, 100% {
-    opacity: .65;
-    transform: scale(.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-/* CARTÕES E BOTÕES */
-
-.benefit-card,
-.plan-card,
-.form,
-.device-tag {
-  transition:
-    transform .35s ease,
-    box-shadow .35s ease,
-    border-color .35s ease;
-}
-
-.benefit-card:hover,
-.plan-card:hover {
-  border-color: rgba(0,0,0,.3);
-}
-
-.btn b,
-.btn {
-  transition: transform .25s ease;
-}
-
-.btn:hover b {
-  transform: translate(3px, -3px);
-}
-
-/* DETALHES DE INTERAÇÃO */
-
-.faqs details[open] {
-  animation: faqOpen .3s ease;
-}
-
-@keyframes faqOpen {
-  from {
-    opacity: .5;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.steps article {
-  transition: padding-left .3s ease;
-}
-
-.steps article:hover {
-  padding-left: 10px;
-}
-
-.device-tag-one {
-  animation: tagFloat 5s ease-in-out infinite;
-}
-
-.device-tag-two {
-  animation: tagFloat 5s ease-in-out infinite reverse;
-}
-
-@keyframes tagFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-/* ACESSIBILIDADE */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-
-  .js-motion {
-    opacity: 1;
-    transform: none;
-  }
-}
+updateProgress();

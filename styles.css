@@ -26,6 +26,8 @@ body {
   overflow-x: hidden;
 }
 
+/* PROMOÇÃO */
+
 .promo-bar {
   min-height: 52px;
   padding: 12px 22px;
@@ -40,6 +42,7 @@ body {
   border-bottom: 1px solid rgba(99,255,160,.15);
   font-size: 11px;
   letter-spacing: .5px;
+  color: #D0D5D1;
 }
 
 .promo-label {
@@ -54,11 +57,6 @@ body {
   background: var(--green);
 }
 
-.promo-description,
-.promo-deadline {
-  color: #D0D5D1;
-}
-
 .promo-cta {
   color: var(--green-light);
   font-weight: 800;
@@ -67,98 +65,78 @@ body {
 }
 
 @keyframes promoPulse {
-  0%, 100% { text-shadow: 0 0 4px rgba(99,255,160,.2); }
-  50% { text-shadow: 0 0 13px rgba(99,255,160,.8); }
+  0%, 100% {
+    text-shadow: 0 0 4px rgba(99,255,160,.2);
+  }
+  50% {
+    text-shadow: 0 0 13px rgba(99,255,160,.8);
+  }
 }
 
-/* ÁREA DA LOGO */
-
-.brand-header {
-  height: 190px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #19D86C 0%,
-    #12A952 23%,
-    #087A3A 48%,
-    #07351E 75%,
-    #080B0D 100%
-  );
-}
-
-.brand-header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 10%,
-    rgba(255,255,255,.12),
-    transparent 55%
-  );
-  pointer-events: none;
-}
-
-.brand-glow {
-  position: absolute;
-  width: 320px;
-  height: 140px;
-  background: rgba(99,255,160,.22);
-  filter: blur(75px);
-  top: -60px;
-}
-
-.logo {
-  display: block;
-  width: 245px;
-  max-width: 75%;
-  max-height: 125px;
-  object-fit: contain;
-  position: relative;
-  z-index: 1;
-}
-
-/* PRIMEIRA TELA */
+/* PRIMEIRA TELA INTEGRADA */
 
 .hero {
-  min-height: 690px;
-  padding: 90px 24px 100px;
+  min-height: 850px;
+  padding: 0 24px 100px;
   position: relative;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   overflow: hidden;
+
   background:
-    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
-    #080B0D;
+    linear-gradient(
+      180deg,
+      #16C866 0%,
+      #0D994B 10%,
+      #075B30 23%,
+      #10301F 38%,
+      #0B1710 52%,
+      #080B0D 70%,
+      #080B0D 100%
+    );
+}
+
+/* Iluminação contínua */
+
+.background-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 5%,
+      rgba(153,255,188,.22),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 10% 45%,
+      rgba(22,214,106,.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 90% 55%,
+      rgba(22,214,106,.08),
+      transparent 35%
+    );
+}
+
+.background-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background-image:
+    linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
   background-size: 55px 55px;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: rgba(15,190,88,.12);
-  filter: blur(110px);
-  top: -300px;
-  right: -180px;
-}
-
-.hero-glow {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: rgba(22,214,106,.10);
-  filter: blur(110px);
-  bottom: -300px;
-  left: -180px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 35%,
+    black 85%,
+    transparent 100%
+  );
 }
 
 .hero-content {
@@ -168,6 +146,37 @@ body {
   z-index: 1;
   text-align: center;
   animation: appear .9s ease both;
+}
+
+/* LOGO DENTRO DA PRÓPRIA TELA */
+
+.brand-area {
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.logo {
+  display: block;
+  width: 255px;
+  max-width: 75%;
+  max-height: 125px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,.10));
+  animation: logoAppear 1.1s ease both;
+}
+
+@keyframes logoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes appear {
@@ -181,13 +190,16 @@ body {
   }
 }
 
+/* CONTEÚDO */
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   padding: 10px 16px;
-  border: 1px solid rgba(99,255,160,.2);
-  background: rgba(22,214,106,.07);
+  border: 1px solid rgba(99,255,160,.25);
+  background: rgba(5,15,9,.28);
+  backdrop-filter: blur(10px);
   border-radius: 40px;
   color: var(--green-light);
   font-size: 10px;
@@ -224,7 +236,7 @@ body {
 .hero-description {
   max-width: 650px;
   margin: 27px auto 0;
-  color: #AEB5B0;
+  color: #C0C8C2;
   font-size: 16px;
   line-height: 1.8;
 }
@@ -267,7 +279,8 @@ body {
 .button-secondary {
   border: 1px solid rgba(255,255,255,.2);
   color: white;
-  background: rgba(255,255,255,.035);
+  background: rgba(255,255,255,.045);
+  backdrop-filter: blur(10px);
 }
 
 .button-secondary:hover {
@@ -288,7 +301,7 @@ body {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #AEB5B0;
+  color: #B8C0BA;
   font-size: 11px;
 }
 
@@ -307,6 +320,7 @@ body {
   align-items: center;
   gap: 10px;
   opacity: .55;
+  z-index: 1;
 }
 
 .scroll-indicator span {
@@ -321,7 +335,7 @@ body {
   letter-spacing: 1.5px;
 }
 
-/* SEÇÕES ABAIXO */
+/* SEÇÕES INFERIORES */
 
 .next-section {
   min-height: 330px;
@@ -378,18 +392,19 @@ footer {
     height: 2px;
   }
 
-  .brand-header {
+  .hero {
+    min-height: 790px;
+    padding: 0 20px 90px;
+  }
+
+  .brand-area {
     height: 150px;
+    margin-bottom: 0;
   }
 
   .logo {
-    width: 205px;
+    width: 210px;
     max-height: 105px;
-  }
-
-  .hero {
-    min-height: 650px;
-    padding: 75px 20px 90px;
   }
 
   .eyebrow {

@@ -73,39 +73,35 @@ body {
   text-decoration: underline;
 }
 
-/* CABEÇALHO LIMPO */
+/* CABEÇALHO LIMPO COM LOGO AMPLIADA */
 
 .topbar {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 24px 8px;
+  padding: 16px 24px 6px;
   position: relative;
   z-index: 5;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   text-decoration: none;
-  color: var(--text-main);
+  overflow: hidden;
+  max-height: 75px;
 }
 
 .logo {
-  width: 34px;
-  height: 34px;
+  width: 240px;
+  max-width: 65vw;
+  height: auto;
   object-fit: contain;
-  border-radius: 8px;
-}
-
-.brand-name {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
+  display: block;
+  transform: scale(1.65);
+  transform-origin: left center;
 }
 
 /* HERO */

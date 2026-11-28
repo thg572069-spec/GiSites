@@ -32,23 +32,34 @@ body {
   overflow-x: hidden;
 }
 
-/* BARRA DE PROMOÇÃO */
+/* BARRA DE PROMOÇÃO MENOR COM EFEITO */
 
 .promo-bar {
-  min-height: 40px;
-  padding: 8px 18px;
-  background: #040605;
+  min-height: 34px;
+  padding: 6px 14px;
+  background: linear-gradient(90deg, #040705 0%, #091810 50%, #040705 100%);
+  background-size: 200% 100%;
+  animation: promoSweep 4.5s ease-in-out infinite;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   position: relative;
   z-index: 12;
-  border-bottom: 1px solid rgba(74, 222, 128, 0.14);
-  font-size: 11px;
-  letter-spacing: 0.4px;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.18);
+  font-size: 10px;
+  letter-spacing: 0.35px;
   color: #CBD5CF;
+}
+
+@keyframes promoSweep {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .promo-label {
@@ -64,17 +75,29 @@ body {
 }
 
 .promo-cta {
-  color: var(--green-glow);
+  color: #04150B;
+  background: var(--green-glow);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
   font-weight: 800;
   text-decoration: none;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
+  animation: promoBadgePulse 2.2s ease-in-out infinite;
 }
 
-.promo-cta:hover {
-  text-decoration: underline;
+@keyframes promoBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(74, 222, 128, 0);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.55);
+    transform: scale(1.04);
+  }
 }
 
-/* CABEÇALHO */
+/* CABEÇALHO COM LOGO ENCOSTADA À ESQUERDA E REDUZIDA */
 
 .topbar {
   width: 100%;
@@ -87,8 +110,8 @@ body {
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
-  height: 62px;
-  padding: 0 22px;
+  height: 58px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
 }
@@ -96,25 +119,26 @@ body {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  height: 38px;
+  height: 36px;
   overflow: hidden;
   text-decoration: none;
 }
 
 .logo {
-  width: 170px;
+  width: 158px;
   height: auto;
   object-fit: contain;
   display: block;
-  transform: scale(1.12);
+  margin-left: -4px;
+  transform: scale(1.05);
   transform-origin: left center;
 }
 
 /* HERO ESCURO COM GLOW SUTIL E GRADE */
 
 .hero {
-  min-height: calc(100vh - 102px);
-  padding: 40px 22px 96px;
+  min-height: calc(100vh - 92px);
+  padding: 38px 22px 96px;
   position: relative;
   display: flex;
   justify-content: center;
@@ -169,9 +193,9 @@ body {
 
 .hero h1 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(34px, 8.6vw, 58px);
+  font-size: clamp(32px, 8.2vw, 56px);
   line-height: 1.08;
-  letter-spacing: -1.6px;
+  letter-spacing: -1.5px;
   font-weight: 700;
   color: #FFFFFF;
 }
@@ -182,7 +206,7 @@ body {
 }
 
 .hero-description {
-  max-width: 520px;
+  max-width: 540px;
   margin: 22px auto 0;
   color: #A7B3AD;
   font-size: 15.5px;

@@ -9,10 +9,12 @@
 </head>
 <body>
 
+  <div class="cinema-progress" id="cinemaProgress" aria-hidden="true"></div>
+
   <div class="promo-bar">
     <span class="promo-label">CONDIÇÃO ESPECIAL</span>
     <span class="promo-separator"></span>
-    <span>Landing page a partir de R$ 99,90</span>
+    <span>Landing page a partir de <strong class="slot-inline" data-slot="R$ 279,90">R$ 279,90</strong></span>
     <span class="promo-separator"></span>
     <span>No ar em até 5 dias</span>
     <a href="#contato" class="promo-cta">VER OFERTA</a>
@@ -27,26 +29,26 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero cinema-scene" id="topo">
       <div class="background-glow"></div>
       <div class="background-grid"></div>
 
       <div class="hero-content">
-        <h1>
+        <h1 class="cinema-reveal" data-delay="0">
           Seu negócio está preparado para conquistar clientes <span>pela internet?</span>
         </h1>
 
-        <p class="hero-description">
+        <p class="hero-description cinema-reveal" data-delay="120">
           Estar presente nas redes sociais já não é suficiente. A <strong>NuxWeb</strong> desenvolve
           <strong>sites e sistemas sob medida</strong>, escritos do zero, rápidos no celular e
           pensados para transformar sua presença digital em oportunidades reais. Com
           <strong>preço fechado antes de começar</strong> e <strong>contato direto com quem desenvolve</strong>.
         </p>
 
-        <div class="hero-actions">
+        <div class="hero-actions cinema-reveal" data-delay="220">
           <a href="#contato" class="button-primary">Escolher meu plano</a>
           <a
-            href="https://wa.me/5571999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20NuxWeb%20e%20quero%20conversar%20sobre%20um%20projeto."
+            href="https://wa.me/5571920038893?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20NuxWeb%20e%20quero%20conversar%20sobre%20um%20projeto."
             target="_blank"
             rel="noopener noreferrer"
             class="button-secondary"
@@ -55,25 +57,25 @@
           </a>
         </div>
 
-        <div class="benefits">
+        <div class="benefits cinema-reveal" data-delay="320">
           <div class="benefit">
             <span class="benefit-icon">$</span>
-            Landing page a partir de R$ 99,90
+            <span>Landing page a partir de <strong class="slot-inline" data-slot="R$ 279,90">R$ 279,90</strong></span>
           </div>
           <div class="benefit">
             <span class="benefit-icon">◷</span>
-            No ar em até 5 dias
+            <span>No ar em até 5 dias</span>
           </div>
           <div class="benefit">
             <span class="benefit-icon">✓</span>
-            Preço fechado antes de começar
+            <span>Preço fechado antes de começar</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="browser-section" id="solucoes">
-      <div class="browser-card">
+    <section class="browser-section cinema-scene" id="solucoes">
+      <div class="browser-card cinema-reveal" data-delay="80">
         <div class="browser-header">
           <div class="browser-dots" aria-hidden="true">
             <span class="dot-red"></span>
@@ -111,7 +113,7 @@
         </div>
       </div>
 
-      <div class="tech-marquee" aria-label="Tecnologias utilizadas">
+      <div class="tech-marquee cinema-reveal" data-delay="180" aria-label="Tecnologias utilizadas">
         <div class="tech-track">
           <span>HTML5</span>
           <span>CSS3</span>
@@ -135,14 +137,14 @@
       </div>
     </section>
 
-    <section class="audience-section" id="para-quem">
-      <div class="audience-header">
+    <section class="audience-section cinema-scene" id="para-quem">
+      <div class="audience-header cinema-reveal" data-delay="0">
         <h2>Para <span>quem a</span> <strong>gente constrói?</strong></h2>
         <p>Três tipos de cliente, a mesma régua em cada projeto.</p>
       </div>
 
       <div class="audience-grid">
-        <article class="audience-card">
+        <article class="audience-card cinema-reveal" data-delay="80">
           <img src="./IMG_0833.jpeg" alt="Profissionais autônomos" loading="lazy">
           <div class="audience-overlay">
             <h3>Profissionais autônomos</h3>
@@ -150,7 +152,7 @@
           </div>
         </article>
 
-        <article class="audience-card">
+        <article class="audience-card cinema-reveal" data-delay="160">
           <img src="./IMG_0834.jpeg" alt="Empresas e comércio" loading="lazy">
           <div class="audience-overlay">
             <h3>Empresas e comércio</h3>
@@ -158,7 +160,7 @@
           </div>
         </article>
 
-        <article class="audience-card">
+        <article class="audience-card cinema-reveal" data-delay="240">
           <img src="./IMG_0835.jpeg" alt="Empreendedores e investidores" loading="lazy">
           <div class="audience-overlay">
             <h3>Empreendedores e investidores</h3>
@@ -168,12 +170,12 @@
       </div>
     </section>
 
-    <section class="results-section" id="como-funciona">
+    <section class="results-section cinema-scene" id="como-funciona">
       <div class="results-glow-top" aria-hidden="true"></div>
       <div class="results-glow-bottom" aria-hidden="true"></div>
 
       <div class="results-container">
-        <div class="results-header">
+        <div class="results-header cinema-reveal" data-delay="0">
           <h2 class="results-title">
             Seu site não precisa ser apenas bonito.
             <span class="results-highlight">Precisa trazer resultados.</span>
@@ -185,8 +187,8 @@
         </div>
 
         <div class="results-steps">
-          <article class="result-step">
-            <div class="step-circle">1º</div>
+          <article class="result-step cinema-reveal" data-delay="80">
+            <div class="step-circle"><span class="slot-inline" data-slot="1º">1º</span></div>
             <h3>Análise inicial do seu negócio</h3>
             <p>
               Entendemos suas necessidades e avaliamos o que seu projeto precisa para ter uma
@@ -196,8 +198,8 @@
 
           <div class="step-light-line" aria-hidden="true"></div>
 
-          <article class="result-step">
-            <div class="step-circle">2º</div>
+          <article class="result-step cinema-reveal" data-delay="180">
+            <div class="step-circle"><span class="slot-inline" data-slot="2º">2º</span></div>
             <h3>Você aprova antes de começar</h3>
             <p>
               Apresentamos uma prévia da página inicial para você visualizar a proposta antes de
@@ -207,8 +209,8 @@
 
           <div class="step-light-line" aria-hidden="true"></div>
 
-          <article class="result-step">
-            <div class="step-circle">3º</div>
+          <article class="result-step cinema-reveal" data-delay="280">
+            <div class="step-circle"><span class="slot-inline" data-slot="3º">3º</span></div>
             <h3>Projeto pronto para crescer</h3>
             <p>
               Entregamos seu site publicado, adaptado para celulares e computadores, com ferramentas
@@ -219,14 +221,14 @@
       </div>
     </section>
 
-    <section class="services-section" id="o-que-desenvolvemos">
-      <div class="services-header">
+    <section class="services-section cinema-scene" id="o-que-desenvolvemos">
+      <div class="services-header cinema-reveal" data-delay="0">
         <h2>O que a gente <span>desenvolve:</span></h2>
         <p>Não é só site. É o que roda por trás dele.</p>
       </div>
 
       <div class="services-stack">
-        <article class="service-card">
+        <article class="service-card cinema-reveal" data-delay="80">
           <div class="service-icon-box" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2"/>
@@ -237,7 +239,7 @@
           <h3>Sites e landing pages</h3>
           <p class="service-description">
             Escritos do zero, rápidos e desenhados para transformar visita em pedido de orçamento.
-            Landing page a partir de <strong>R$ 99,90</strong> e projetos sob medida com prazo claro.
+            Landing page a partir de <strong class="slot-inline" data-slot="R$ 279,90">R$ 279,90</strong> e projetos sob medida com prazo claro.
           </p>
           <div class="service-tags">
             <span>Institucional</span>
@@ -248,7 +250,7 @@
           <a href="#contato" class="service-cta">Pedir orçamento</a>
         </article>
 
-        <article class="service-card">
+        <article class="service-card cinema-reveal" data-delay="160">
           <div class="service-icon-box" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -270,7 +272,7 @@
           <a href="#contato" class="service-cta">Pedir orçamento</a>
         </article>
 
-        <article class="service-card">
+        <article class="service-card cinema-reveal" data-delay="240">
           <div class="service-icon-box" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"/>
@@ -298,64 +300,66 @@
         </article>
       </div>
 
-      <div class="services-metrics">
+      <div class="services-metrics cinema-reveal" data-delay="140">
         <div class="metric-item">
-          <strong>100%</strong>
+          <strong class="slot-inline" data-slot="100%">100%</strong>
           <span>projetos personalizados</span>
         </div>
         <div class="metric-item">
-          <strong>24h</strong>
+          <strong class="slot-inline" data-slot="24h">24h</strong>
           <span>para o primeiro retorno</span>
         </div>
         <div class="metric-item">
-          <strong>0</strong>
+          <strong class="slot-inline" data-slot="0">0</strong>
           <span>modelos prontos utilizados</span>
         </div>
       </div>
     </section>
 
-    <section class="scale-section" id="sair-da-planilha">
+    <section class="scale-section cinema-scene" id="sair-da-planilha">
       <div class="scale-glow" aria-hidden="true"></div>
 
       <div class="scale-container">
-        <h2>
+        <h2 class="cinema-reveal" data-delay="0">
           A sua operação <span>cresceu.</span> <strong>A planilha não cresce junto.</strong>
         </h2>
 
-        <p class="scale-subtitle">
+        <p class="scale-subtitle cinema-reveal" data-delay="100">
           Quando o controle vira dez arquivos abertos e um grupo de WhatsApp, o problema já não é
           organização. É ferramenta.
         </p>
 
-        <a
-          href="https://wa.me/5571999999999?text=Ol%C3%A1%2C%20quero%20sair%20da%20planilha%20e%20estruturar%20um%20sistema%20sob%20medida%20com%20a%20NuxWeb."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="scale-button"
-        >
-          Quero sair da planilha
-        </a>
+        <div class="cinema-reveal" data-delay="180">
+          <a
+            href="https://wa.me/5571920038893?text=Ol%C3%A1%2C%20quero%20sair%20da%20planilha%20e%20estruturar%20um%20sistema%20sob%20medida%20com%20a%20NuxWeb."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="scale-button"
+          >
+            Quero sair da planilha
+          </a>
+        </div>
 
-        <div class="scale-visual scale-visual--cutout">
+        <div class="scale-visual scale-visual--cutout cinema-reveal" data-delay="260">
           <img src="./IMG_0840.png" alt="Mascote Nux Web representando estabilidade e operação em escala" loading="lazy">
         </div>
       </div>
     </section>
 
-    <section class="direct-dev-section" id="quem-escreve-o-codigo">
+    <section class="direct-dev-section cinema-scene" id="quem-escreve-o-codigo">
       <div class="direct-dev-container">
-        <h2>
+        <h2 class="cinema-reveal" data-delay="0">
           Você fala com
           <span class="direct-dev-highlight">quem escreve o código</span>
         </h2>
 
-        <p class="direct-dev-lead">
+        <p class="direct-dev-lead cinema-reveal" data-delay="100">
           Na NuxWeb não tem intermediário nem terceirização: o site, o sistema e a estrutura
           saem direto de quem constrói.
         </p>
 
         <ul class="direct-dev-list">
-          <li>
+          <li class="cinema-reveal" data-delay="160">
             <span class="direct-check" aria-hidden="true">✓</span>
             <div>
               <strong>Sem camada de atendimento.</strong> Você não explica o seu negócio para um
@@ -363,7 +367,7 @@
             </div>
           </li>
 
-          <li>
+          <li class="cinema-reveal" data-delay="240">
             <span class="direct-check" aria-hidden="true">✓</span>
             <div>
               <strong>Manutenção com quem construiu.</strong> Depois da entrega, quem responde
@@ -371,7 +375,7 @@
             </div>
           </li>
 
-          <li>
+          <li class="cinema-reveal" data-delay="320">
             <span class="direct-check" aria-hidden="true">✓</span>
             <div>
               <strong>Prazo por escrito.</strong> Escopo combinado antes de iniciar, com
@@ -382,8 +386,8 @@
       </div>
     </section>
 
-    <section class="comparison-section" id="diferenca-dos-sites">
-      <div class="comparison-header">
+    <section class="comparison-section cinema-scene" id="diferenca-dos-sites">
+      <div class="comparison-header cinema-reveal" data-delay="0">
         <h2>
           Conheça a diferença
           <span>entre os dois sites.</span>
@@ -395,7 +399,7 @@
       </div>
 
       <div class="comparison-grid">
-        <article class="compare-card compare-card--bad">
+        <article class="compare-card compare-card--bad cinema-reveal" data-delay="100">
           <div class="compare-card-top">
             <span class="compare-badge-bad" aria-hidden="true">×</span>
             <h3>Site que só existe</h3>
@@ -421,7 +425,7 @@
           </ul>
         </article>
 
-        <article class="compare-card compare-card--good">
+        <article class="compare-card compare-card--good cinema-reveal" data-delay="200">
           <div class="compare-card-top">
             <span class="compare-badge-good" aria-hidden="true">✓</span>
             <h3>Site construído para o seu caso</h3>
@@ -449,12 +453,12 @@
       </div>
     </section>
 
-    <section class="work-site-section" id="site-que-trabalha">
+    <section class="work-site-section cinema-scene" id="site-que-trabalha">
       <div class="work-site-glow-top" aria-hidden="true"></div>
       <div class="work-site-glow-bottom" aria-hidden="true"></div>
 
       <div class="work-site-container">
-        <article class="work-site-card">
+        <article class="work-site-card cinema-reveal" data-delay="80">
           <h2>
             <strong>Site bonito não traz cliente<span class="work-site-dot">.</span></strong>
             <span>Site que trabalha traz.</span>
@@ -469,8 +473,8 @@
       </div>
     </section>
 
-    <section class="site-types-section" id="tipos-de-sites">
-      <div class="site-types-header">
+    <section class="site-types-section cinema-scene" id="tipos-de-sites">
+      <div class="site-types-header cinema-reveal" data-delay="0">
         <h2>
           Tipos de sites
           <span>que desenvolvemos:</span>
@@ -478,7 +482,7 @@
       </div>
 
       <div class="site-types-grid">
-        <article class="site-type-card">
+        <article class="site-type-card cinema-reveal" data-delay="80">
           <div class="site-type-preview">
             <div class="mini-ui-bar">
               <span></span><span></span><span></span>
@@ -503,7 +507,7 @@
           </div>
         </article>
 
-        <article class="site-type-card">
+        <article class="site-type-card cinema-reveal" data-delay="160">
           <div class="site-type-preview">
             <div class="mini-ui-bar">
               <span></span><span></span><span></span>
@@ -514,7 +518,7 @@
               <strong>Agende sua avaliação em poucos cliques</strong>
               <div class="mini-ui-cta-row">
                 <span class="mini-btn-solid">Pedir proposta</span>
-                <span class="mini-btn-ghost">+240 leads/mês</span>
+                <span class="mini-btn-ghost"><strong class="slot-inline" data-slot="+240">+240</strong> leads/mês</span>
               </div>
             </div>
           </div>
@@ -528,7 +532,7 @@
           </div>
         </article>
 
-        <article class="site-type-card">
+        <article class="site-type-card cinema-reveal" data-delay="220">
           <div class="site-type-preview">
             <div class="mini-ui-bar">
               <span></span><span></span><span></span>
@@ -537,24 +541,24 @@
             <div class="mini-ui-sys">
               <div class="mini-kpis">
                 <div>
-                  <strong>R$ 1.490</strong>
+                  <strong class="slot-inline" data-slot="R$ 1.490">R$ 1.490</strong>
                   <small>Simulação</small>
                 </div>
                 <div>
-                  <strong>98%</strong>
+                  <strong class="slot-inline" data-slot="98%">98%</strong>
                   <small>Conversão</small>
                 </div>
                 <div>
-                  <strong>1,1s</strong>
+                  <strong class="slot-inline" data-slot="1,1s">1,1s</strong>
                   <small>Resposta</small>
                 </div>
               </div>
-              <div class="mini-bars" aria-hidden="true">
-                <span style="height: 45%"></span>
-                <span style="height: 70%"></span>
-                <span style="height: 55%"></span>
-                <span style="height: 92%"></span>
-                <span style="height: 78%"></span>
+              <div class="mini-bars slot-graph" aria-hidden="true">
+                <span style="--bar-h: 45%"></span>
+                <span style="--bar-h: 70%"></span>
+                <span style="--bar-h: 55%"></span>
+                <span style="--bar-h: 92%"></span>
+                <span style="--bar-h: 78%"></span>
               </div>
             </div>
           </div>
@@ -568,7 +572,7 @@
           </div>
         </article>
 
-        <article class="site-type-card">
+        <article class="site-type-card cinema-reveal" data-delay="280">
           <div class="site-type-preview">
             <div class="mini-ui-bar">
               <span></span><span></span><span></span>
@@ -604,22 +608,24 @@
       </div>
     </section>
 
-    <section class="vitrine-section" id="vitrine-24h">
+    <section class="vitrine-section cinema-scene" id="vitrine-24h">
       <div class="vitrine-container">
-        <h2>
+        <h2 class="cinema-reveal" data-delay="0">
           Aumente o número de clientes com
           <span>o seu novo site<span class="vitrine-dot">.</span></span>
         </h2>
 
-        <p class="vitrine-lead">
+        <p class="vitrine-lead cinema-reveal" data-delay="100">
           O seu site é a única vitrine que fica aberta às três da manhã. Se ela abrir rápido e
           disser a coisa certa, o pedido de orçamento chega sozinho. Na tela, estrutura escrita do
           zero com foco em conversão real.
         </p>
 
-        <a href="#contato" class="vitrine-cta">Quero começar o meu</a>
+        <div class="cinema-reveal" data-delay="180">
+          <a href="#contato" class="vitrine-cta">Quero começar o meu</a>
+        </div>
 
-        <div class="vitrine-panel" aria-label="Indicadores de vitrine ativa">
+        <div class="vitrine-panel cinema-reveal" data-delay="260" aria-label="Indicadores de vitrine ativa">
           <div class="vitrine-panel-top">
             <span class="vitrine-status-dot" aria-hidden="true"></span>
             <small>VITRINE ATIVA · 24H NO AR</small>
@@ -627,15 +633,15 @@
 
           <div class="vitrine-metrics">
             <div class="vitrine-metric">
-              <strong>&lt; 1,8s</strong>
+              <strong class="slot-inline" data-slot="< 1,8s">&lt; 1,8s</strong>
               <span>Primeira tela no celular</span>
             </div>
             <div class="vitrine-metric">
-              <strong>100%</strong>
+              <strong class="slot-inline" data-slot="100%">100%</strong>
               <span>Código próprio e rastreado</span>
             </div>
             <div class="vitrine-metric">
-              <strong>24/7</strong>
+              <strong class="slot-inline" data-slot="24/7">24/7</strong>
               <span>Captação de orçamentos</span>
             </div>
           </div>
@@ -651,9 +657,9 @@
       </div>
     </section>
 
-    <section class="ai-tool-section" id="ia-ferramenta">
+    <section class="ai-tool-section cinema-scene" id="ia-ferramenta">
       <div class="ai-tool-container">
-        <article class="ai-tool-card">
+        <article class="ai-tool-card cinema-reveal" data-delay="80">
           <h2>
             Sim, a gente usa inteligência artificial.
             <span>Não, o seu site não vai ser feito por ela<span class="ai-tool-dot">.</span></span>
@@ -698,14 +704,14 @@
       </div>
     </section>
 
-    <section class="faq-section" id="perguntas-frequentes">
+    <section class="faq-section cinema-scene" id="perguntas-frequentes">
       <div class="faq-container">
-        <h2>
+        <h2 class="cinema-reveal" data-delay="0">
           O que perguntam
           <span>antes de fechar<span class="faq-dot">.</span></span>
         </h2>
 
-        <div class="faq-list">
+        <div class="faq-list cinema-reveal" data-delay="120">
           <div class="faq-item">
             <button type="button" class="faq-question" aria-expanded="false">
               <span>Quanto custa um site com vocês?</span>
@@ -713,7 +719,7 @@
             </button>
             <div class="faq-answer">
               <p>
-                Landing page a partir de R$ 497 e site institucional a partir de R$ 997, com escopo
+                Landing page a partir de <strong class="slot-inline" data-slot="R$ 279,90">R$ 279,90</strong> e site institucional sob medida, com escopo
                 e preço fechados antes de começar e uma rodada de ajustes incluída. Projeto maior,
                 com sistema, integração ou 3D, sai por orçamento, e ele chega no mesmo dia da
                 conversa. Se o seu orçamento não comportar o que você precisa, a gente diz na hora em
@@ -807,21 +813,21 @@
       </div>
     </section>
 
-    <section class="quote-section" id="contato">
+    <section class="quote-section cinema-scene" id="contato">
       <div class="quote-glow" aria-hidden="true"></div>
 
       <div class="quote-container">
-        <h2>
+        <h2 class="cinema-reveal" data-delay="0">
           Receba o seu
           <span>orçamento hoje<span class="quote-dot">.</span></span>
         </h2>
 
-        <p class="quote-lead">
+        <p class="quote-lead cinema-reveal" data-delay="100">
           Dois campos, e a gente responde no mesmo dia pelo WhatsApp com o escopo e o preço por
           escrito. Sem reunião obrigatória e sem compromisso.
         </p>
 
-        <form class="quote-card" id="quoteForm" novalidate>
+        <form class="quote-card cinema-reveal" data-delay="180" id="quoteForm" novalidate>
           <div class="quote-field">
             <label for="nomeEmpresa">Seu nome ou da empresa</label>
             <input
@@ -863,7 +869,7 @@
   </footer>
 
   <a
-    href="https://wa.me/5571999999999?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20sites%20na%20NuxWeb."
+    href="https://wa.me/5571920038893?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20sites%20na%20NuxWeb."
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"

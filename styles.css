@@ -16,6 +16,7 @@
   --text-muted: #94A39B;
   --whatsapp: #22C55E;
   --whatsapp-hover: #16A34A;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -33,6 +34,74 @@ body {
   color: var(--text-main);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
+}
+
+/* BARRA DE PROGRESSO CINEMATOGRÁFICA */
+
+.cinema-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--green), var(--green-glow), var(--green-soft));
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.65);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* TRANSIÇÕES E ANIMAÇÕES CINEMATOGRÁFICAS DE TELA */
+
+.cinema-scene {
+  position: relative;
+  transition: filter 0.65s var(--ease-cinema);
+}
+
+.cinema-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  filter: blur(6px);
+  transition:
+    opacity 0.78s var(--ease-cinema),
+    transform 0.82s var(--ease-cinema),
+    filter 0.78s var(--ease-cinema);
+  will-change: opacity, transform, filter;
+}
+
+.cinema-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* EFEITO SLOT (ODÔMETRO / ROLAGEM) */
+
+.slot-inline {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.22s var(--ease-cinema), color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.slot-inline.is-rolling {
+  color: var(--green-glow);
+  text-shadow: 0 0 14px rgba(74, 222, 128, 0.55);
+  transform: translateY(-1px);
+}
+
+.slot-inline.is-landed {
+  animation: slotLandPulse 0.45s var(--ease-cinema);
+}
+
+@keyframes slotLandPulse {
+  0% {
+    transform: scale(1.08);
+    color: var(--green-soft);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* BARRA DE PROMOÇÃO */
@@ -54,6 +123,11 @@ body {
   font-size: 10px;
   letter-spacing: 0.35px;
   color: #CBD5CF;
+}
+
+.promo-bar strong {
+  color: var(--green-glow);
+  font-weight: 800;
 }
 
 @keyframes promoSweep {
@@ -148,7 +222,7 @@ body {
   align-items: flex-start;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(22, 201, 100, 0.18), transparent 68%),
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(22, 201, 100, 0.20), transparent 68%),
     linear-gradient(180deg, #07150E 0%, #050A07 48%, #050807 100%);
 }
 
@@ -157,9 +231,19 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 24%, rgba(74, 222, 128, 0.10), transparent 46%),
-    radial-gradient(circle at 18% 60%, rgba(22, 201, 100, 0.07), transparent 42%),
-    radial-gradient(circle at 82% 58%, rgba(22, 201, 100, 0.06), transparent 42%);
+    radial-gradient(circle at 50% 24%, rgba(74, 222, 128, 0.12), transparent 46%),
+    radial-gradient(circle at 18% 60%, rgba(22, 201, 100, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 58%, rgba(22, 201, 100, 0.07), transparent 42%);
+  animation: heroAuraFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes heroAuraFloat {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1.05) translateY(-10px);
+  }
 }
 
 .background-grid {
@@ -180,18 +264,6 @@ body {
   position: relative;
   z-index: 2;
   text-align: center;
-  animation: appear 0.7s ease both;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .hero h1 {
@@ -244,7 +316,7 @@ body {
   text-decoration: none;
   font-weight: 700;
   font-size: 14.5px;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s var(--ease-cinema), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .button-primary {
@@ -295,6 +367,11 @@ body {
   font-weight: 500;
 }
 
+.benefit strong {
+  color: var(--green-soft);
+  font-weight: 700;
+}
+
 .benefit-icon {
   color: var(--green-glow);
   font-weight: 700;
@@ -304,9 +381,9 @@ body {
 /* SEÇÃO MOCKUP DE NAVEGADOR COM EFEITO VERDE */
 
 .browser-section {
-  padding: 28px 20px 64px;
+  padding: 36px 20px 64px;
   background:
-    radial-gradient(circle at 50% 25%, rgba(22, 201, 100, 0.11), transparent 55%),
+    radial-gradient(circle at 50% 25%, rgba(22, 201, 100, 0.12), transparent 55%),
     var(--bg-dark);
   display: flex;
   flex-direction: column;
@@ -440,7 +517,7 @@ body {
   color: #D6E2DB;
   font-size: 14.5px;
   line-height: 1.5;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.22s var(--ease-cinema), border-color 0.22s ease, background 0.22s ease;
 }
 
 .browser-checklist li:hover {
@@ -562,11 +639,11 @@ body {
   border: 1px solid rgba(74, 222, 128, 0.16);
   background: #09110D;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.35s var(--ease-cinema), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .audience-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: rgba(74, 222, 128, 0.42);
   box-shadow:
     0 22px 48px rgba(0, 0, 0, 0.65),
@@ -579,6 +656,11 @@ body {
   object-fit: cover;
   object-position: center top;
   display: block;
+  transition: transform 0.7s var(--ease-cinema);
+}
+
+.audience-card:hover img {
+  transform: scale(1.04);
 }
 
 .audience-overlay {
@@ -724,7 +806,7 @@ body {
   max-width: 440px;
   padding: 12px 16px;
   border-radius: 18px;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s var(--ease-cinema);
 }
 
 .result-step:hover {
@@ -852,11 +934,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.32s var(--ease-cinema), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: rgba(74, 222, 128, 0.48);
   box-shadow:
     0 24px 50px rgba(0, 0, 0, 0.55),
@@ -927,7 +1009,7 @@ body {
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, transform 0.22s var(--ease-cinema), border-color 0.2s ease;
 }
 
 .service-cta:hover {
@@ -1055,7 +1137,7 @@ body {
   font-size: 14px;
   text-decoration: none;
   box-shadow: 0 8px 26px rgba(22, 201, 100, 0.34);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s var(--ease-cinema), box-shadow 0.22s ease;
 }
 
 .scale-button:hover {
@@ -1090,6 +1172,16 @@ body {
 .scale-visual--cutout img {
   max-width: 340px;
   object-fit: contain;
+  animation: mascotFloat 5s ease-in-out infinite;
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 /* SEÇÃO CONTATO DIRETO COM QUEM ESCREVE O CÓDIGO */
@@ -1155,7 +1247,7 @@ body {
   color: #B8C7BE;
   font-size: 14px;
   line-height: 1.58;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-cinema);
 }
 
 .direct-dev-list li:hover {
@@ -1228,7 +1320,7 @@ body {
   padding: 26px 22px;
   border-radius: 22px;
   text-align: left;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s var(--ease-cinema), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .compare-card:hover {
@@ -1392,7 +1484,7 @@ body {
   box-shadow:
     0 24px 56px rgba(0, 0, 0, 0.62),
     0 0 34px rgba(22, 201, 100, 0.16);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s var(--ease-cinema), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .work-site-card:hover {
@@ -1487,11 +1579,11 @@ body {
   text-align: left;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s var(--ease-cinema), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .site-type-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: rgba(74, 222, 128, 0.46);
   box-shadow:
     0 24px 52px rgba(0, 0, 0, 0.65),
@@ -1587,6 +1679,10 @@ body {
   color: #A6B6AE;
 }
 
+.mini-btn-ghost strong {
+  color: var(--green-soft);
+}
+
 .mini-kpis {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1620,13 +1716,27 @@ body {
   align-items: flex-end;
   gap: 8px;
   padding: 0 4px;
+  overflow: hidden;
 }
 
 .mini-bars span {
   flex: 1;
+  height: 6%;
   border-radius: 4px 4px 0 0;
   background: linear-gradient(180deg, var(--green-glow) 0%, rgba(22, 201, 100, 0.25) 100%);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.28);
+  transition: height 0.95s var(--ease-cinema);
 }
+
+.mini-bars.is-animated span {
+  height: var(--bar-h, 60%);
+}
+
+.mini-bars.is-animated span:nth-child(1) { transition-delay: 0.06s; }
+.mini-bars.is-animated span:nth-child(2) { transition-delay: 0.14s; }
+.mini-bars.is-animated span:nth-child(3) { transition-delay: 0.22s; }
+.mini-bars.is-animated span:nth-child(4) { transition-delay: 0.30s; }
+.mini-bars.is-animated span:nth-child(5) { transition-delay: 0.38s; }
 
 .mini-ui-shop {
   display: grid;
@@ -1753,7 +1863,7 @@ body {
   font-size: 14px;
   text-decoration: none;
   box-shadow: 0 8px 26px rgba(22, 201, 100, 0.34);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s var(--ease-cinema), box-shadow 0.22s ease;
 }
 
 .vitrine-cta:hover {
@@ -1786,6 +1896,18 @@ body {
   border-radius: 50%;
   background: var(--green-glow);
   box-shadow: 0 0 10px var(--green-glow);
+  animation: liveDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
 }
 
 .vitrine-panel-top small {
@@ -2009,7 +2131,7 @@ body {
   font-size: 20px;
   line-height: 1;
   color: #94A39B;
-  transition: transform 0.25s ease, color 0.25s ease;
+  transition: transform 0.28s var(--ease-cinema), color 0.25s ease;
   flex-shrink: 0;
 }
 
@@ -2025,12 +2147,28 @@ body {
 
 .faq-item.is-open .faq-answer {
   display: block;
+  animation: faqFadeIn 0.35s var(--ease-cinema);
+}
+
+@keyframes faqFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .faq-answer p {
   color: #A6B6AE;
   font-size: 14px;
   line-height: 1.66;
+}
+
+.faq-answer strong {
+  color: var(--green-soft);
 }
 
 /* SEÇÃO ORÇAMENTO NO WHATSAPP */
@@ -2166,7 +2304,7 @@ body {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 10px 28px rgba(22, 201, 100, 0.34);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s var(--ease-cinema), box-shadow 0.22s ease;
 }
 
 .quote-submit:hover {
@@ -2209,7 +2347,7 @@ footer {
   font-size: 14px;
   text-decoration: none;
   box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.22s var(--ease-cinema), background 0.2s ease;
 }
 
 .whatsapp-float:hover {
@@ -2221,7 +2359,18 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .cinema-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .mini-bars span {
+    height: var(--bar-h, 60%);
   }
 }

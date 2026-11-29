@@ -807,26 +807,60 @@
       </div>
     </section>
 
+    <section class="quote-section" id="contato">
+      <div class="quote-glow" aria-hidden="true"></div>
+
+      <div class="quote-container">
+        <h2>
+          Receba o seu
+          <span>orçamento hoje<span class="quote-dot">.</span></span>
+        </h2>
+
+        <p class="quote-lead">
+          Dois campos, e a gente responde no mesmo dia pelo WhatsApp com o escopo e o preço por
+          escrito. Sem reunião obrigatória e sem compromisso.
+        </p>
+
+        <form class="quote-card" id="quoteForm" novalidate>
+          <div class="quote-field">
+            <label for="nomeEmpresa">Seu nome ou da empresa</label>
+            <input
+              type="text"
+              id="nomeEmpresa"
+              name="nomeEmpresa"
+              placeholder="Ex.: Lucas ou Studio Nux"
+              autocomplete="organization"
+            >
+            <span class="quote-error" id="nomeError" role="alert"></span>
+          </div>
+
+          <div class="quote-field">
+            <label for="whatsappCliente">Seu WhatsApp</label>
+            <input
+              type="tel"
+              id="whatsappCliente"
+              name="whatsappCliente"
+              placeholder="(71) 90000-0000"
+              inputmode="numeric"
+              autocomplete="tel"
+            >
+            <span class="quote-error" id="whatsappError" role="alert"></span>
+          </div>
+
+          <button type="submit" class="quote-submit">Receber meu orçamento hoje</button>
+
+          <p class="quote-footnote">
+            Abre o WhatsApp com a mensagem pronta.<br>
+            Sem compromisso e retorno direto com quem desenvolve.
+          </p>
+        </form>
+      </div>
+    </section>
+
     <section class="next-section" id="planos">
       <span class="section-kicker">NOSSOS PLANOS</span>
       <h2>Escolha a estrutura ideal para o seu projeto.</h2>
       <p>Landing pages sob medida, sites institucionais e sistemas escritos do zero com prazo claro.</p>
-    </section>
-
-    <section class="next-section" id="contato">
-      <span class="section-kicker">CONTATO</span>
-      <h2>Vamos tirar seu projeto do papel?</h2>
-      <p>Fale direto com quem desenvolve e receba um orçamento fechado, sem enrolação.</p>
-      <div class="hero-actions">
-        <a
-          href="https://wa.me/5571999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20NuxWeb%20e%20quero%20um%20or%C3%A7amento."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button-primary"
-        >
-          Conversa no WhatsApp
-        </a>
-      </div>
     </section>
   </main>
 

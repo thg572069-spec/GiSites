@@ -1008,7 +1008,7 @@ body {
 .scale-container {
   position: relative;
   z-index: 2;
-  max-width: 780px;
+  max-width: 680px;
   margin: 0 auto;
   text-align: center;
 }
@@ -1063,15 +1063,9 @@ body {
   box-shadow: 0 12px 32px rgba(74, 222, 128, 0.46);
 }
 
-.scale-visual-grid {
-  max-width: 480px;
-  margin: 34px auto 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
 .scale-visual {
+  max-width: 440px;
+  margin: 34px auto 0;
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(74, 222, 128, 0.16);
@@ -1083,28 +1077,19 @@ body {
 }
 
 .scale-visual--cutout {
-  background: radial-gradient(circle at 50% 60%, rgba(22, 201, 100, 0.14), rgba(7, 13, 10, 0.85) 75%);
-  padding: 12px;
+  background: radial-gradient(circle at 50% 62%, rgba(22, 201, 100, 0.18), rgba(7, 13, 10, 0.92) 75%);
+  padding: 16px;
 }
 
 .scale-visual img {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
 }
 
 .scale-visual--cutout img {
+  max-width: 340px;
   object-fit: contain;
-  max-height: 360px;
-}
-
-@media (min-width: 720px) {
-  .scale-visual-grid {
-    max-width: 760px;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
 }
 
 /* SEÇÕES INFERIORES */

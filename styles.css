@@ -1695,7 +1695,7 @@ body {
   }
 }
 
-/* SEÇÃO VITRINE 24H (SEM CELULAR, COM PAINEL DE DESEMPENHO) */
+/* SEÇÃO VITRINE 24H */
 
 .vitrine-section {
   padding: 84px 22px 88px;
@@ -1934,6 +1934,103 @@ body {
 .ai-tool-list strong {
   color: #FFFFFF;
   font-weight: 700;
+}
+
+/* SEÇÃO PERGUNTAS FREQUENTES (FAQ) */
+
+.faq-section {
+  padding: 82px 20px 88px;
+  border-top: 1px solid rgba(74, 222, 128, 0.12);
+  background:
+    radial-gradient(ellipse 85% 42% at 50% 6%, rgba(22, 201, 100, 0.15), transparent 68%),
+    linear-gradient(180deg, #050907 0%, #06110C 55%, #050807 100%);
+}
+
+.faq-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.faq-container h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 7.2vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -1px;
+  font-weight: 400;
+  color: #E2ECE6;
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.faq-container h2 span {
+  display: block;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.faq-dot {
+  color: var(--green-glow);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(74, 222, 128, 0.16);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(74, 222, 128, 0.16);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px 4px;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(16px, 4.2vw, 19px);
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-question:hover,
+.faq-item.is-open .faq-question {
+  color: var(--green-glow);
+}
+
+.faq-chevron {
+  font-size: 20px;
+  line-height: 1;
+  color: #94A39B;
+  transition: transform 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--green-glow);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 4px 20px;
+}
+
+.faq-item.is-open .faq-answer {
+  display: block;
+}
+
+.faq-answer p {
+  color: #A6B6AE;
+  font-size: 14px;
+  line-height: 1.66;
 }
 
 /* SEÇÕES INFERIORES */

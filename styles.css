@@ -980,6 +980,106 @@ body {
   }
 }
 
+/* SEÇÃO OPERAÇÃO E PLANILHA */
+
+.scale-section {
+  position: relative;
+  padding: 78px 20px 64px;
+  overflow: hidden;
+  border-top: 1px solid rgba(74, 222, 128, 0.12);
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 12%, rgba(22, 201, 100, 0.16), transparent 68%),
+    linear-gradient(180deg, #06100B 0%, #050807 65%, #040705 100%);
+}
+
+.scale-glow {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.20) 0%, rgba(22, 201, 100, 0.05) 55%, transparent 75%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scale-container {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.scale-container h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 7.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -1.1px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.scale-container h2 span {
+  color: var(--green-glow);
+}
+
+.scale-container h2 strong {
+  display: block;
+  font-weight: 400;
+  color: #E2ECE6;
+}
+
+.scale-subtitle {
+  max-width: 440px;
+  margin: 16px auto 0;
+  color: #A6B6AE;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.scale-button {
+  margin-top: 24px;
+  min-width: 210px;
+  min-height: 48px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--green-bright) 0%, var(--green) 100%);
+  color: #031209;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 26px rgba(22, 201, 100, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scale-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(74, 222, 128, 0.46);
+}
+
+.scale-visual {
+  max-width: 480px;
+  margin: 34px auto 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(74, 222, 128, 0.16);
+  background: #070D0A;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+
+.scale-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
 /* SEÇÕES INFERIORES */
 
 .next-section {

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const NUXWEB_WHATSAPP = '5571920038893';
+  const NUXWEB_WHATSAPP = '5571999999999';
 
   document.querySelectorAll('.faq-question').forEach((button) => {
     button.addEventListener('click', () => {

@@ -4,13 +4,14 @@
   --green: #16C964;
   --green-bright: #1ED760;
   --green-glow: #4ADE80;
+  --green-soft: #86EFAC;
   --bg-dark: #050807;
   --bg-header: #070B09;
   --bg-surface: #090F0C;
-  --card-bg: #0B120F;
-  --card-header: #070C0A;
-  --pill-bg: rgba(11, 18, 15, 0.85);
-  --pill-border: rgba(255, 255, 255, 0.09);
+  --card-bg: #0A140F;
+  --card-header: #07100C;
+  --pill-bg: rgba(11, 22, 16, 0.88);
+  --pill-border: rgba(74, 222, 128, 0.16);
   --text-main: #F8FAFC;
   --text-muted: #94A39B;
   --whatsapp: #22C55E;
@@ -39,7 +40,7 @@ body {
 .promo-bar {
   min-height: 34px;
   padding: 6px 14px;
-  background: linear-gradient(90deg, #040705 0%, #091810 50%, #040705 100%);
+  background: linear-gradient(90deg, #040705 0%, #0A1D12 50%, #040705 100%);
   background-size: 200% 100%;
   animation: promoSweep 4.5s ease-in-out infinite;
   display: flex;
@@ -49,7 +50,7 @@ body {
   gap: 8px;
   position: relative;
   z-index: 12;
-  border-bottom: 1px solid rgba(74, 222, 128, 0.18);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.22);
   font-size: 10px;
   letter-spacing: 0.35px;
   color: #CBD5CF;
@@ -104,7 +105,7 @@ body {
 .topbar {
   width: 100%;
   background: var(--bg-header);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.08);
   position: relative;
   z-index: 10;
 }
@@ -147,8 +148,8 @@ body {
   align-items: flex-start;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(22, 201, 100, 0.16), transparent 68%),
-    linear-gradient(180deg, #07120D 0%, #050907 48%, #050807 100%);
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(22, 201, 100, 0.18), transparent 68%),
+    linear-gradient(180deg, #07150E 0%, #050A07 48%, #050807 100%);
 }
 
 .background-glow {
@@ -156,9 +157,9 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 24%, rgba(74, 222, 128, 0.09), transparent 46%),
-    radial-gradient(circle at 18% 60%, rgba(22, 201, 100, 0.06), transparent 42%),
-    radial-gradient(circle at 82% 58%, rgba(22, 201, 100, 0.05), transparent 42%);
+    radial-gradient(circle at 50% 24%, rgba(74, 222, 128, 0.10), transparent 46%),
+    radial-gradient(circle at 18% 60%, rgba(22, 201, 100, 0.07), transparent 42%),
+    radial-gradient(circle at 82% 58%, rgba(22, 201, 100, 0.06), transparent 42%);
 }
 
 .background-grid {
@@ -167,8 +168,8 @@ body {
   pointer-events: none;
   opacity: 0.22;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(74, 222, 128, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 222, 128, 0.07) 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 85%);
 }
@@ -216,7 +217,7 @@ body {
 }
 
 .hero-description strong {
-  color: #FFFFFF;
+  color: var(--green-soft);
   font-weight: 600;
 }
 
@@ -249,24 +250,24 @@ body {
 .button-primary {
   background: linear-gradient(180deg, var(--green-bright) 0%, var(--green) 100%);
   color: #031209;
-  box-shadow: 0 8px 28px rgba(22, 201, 100, 0.34);
+  box-shadow: 0 8px 28px rgba(22, 201, 100, 0.36);
 }
 
 .button-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 34px rgba(74, 222, 128, 0.45);
+  box-shadow: 0 12px 34px rgba(74, 222, 128, 0.48);
 }
 
 .button-secondary {
-  background: rgba(13, 21, 17, 0.8);
+  background: rgba(10, 22, 16, 0.85);
   color: #F1F5F3;
   border: 1px solid var(--pill-border);
 }
 
 .button-secondary:hover {
   transform: translateY(-2px);
-  border-color: rgba(74, 222, 128, 0.35);
-  background: rgba(18, 30, 24, 0.92);
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(16, 35, 25, 0.92);
 }
 
 /* PILLS DE BENEFÍCIOS */
@@ -289,7 +290,7 @@ body {
   border-radius: 999px;
   background: var(--pill-bg);
   border: 1px solid var(--pill-border);
-  color: #CBD5CF;
+  color: #D2DDD7;
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -300,30 +301,65 @@ body {
   font-size: 13px;
 }
 
-/* SEÇÃO MOCKUP DE NAVEGADOR */
+/* SEÇÃO MOCKUP DE NAVEGADOR COM EFEITO VERDE */
 
 .browser-section {
-  padding: 24px 20px 64px;
-  background: var(--bg-dark);
+  padding: 28px 20px 64px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(22, 201, 100, 0.11), transparent 55%),
+    var(--bg-dark);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .browser-card {
+  position: relative;
   width: 100%;
   max-width: 540px;
-  background: linear-gradient(180deg, #0D1612 0%, #09100D 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #0D1B14 0%, #08110C 100%);
+  border: 1px solid rgba(74, 222, 128, 0.22);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    0 0 36px rgba(22, 201, 100, 0.12);
+}
+
+.browser-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -65%;
+  width: 65%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green-glow), var(--green-soft), transparent);
+  box-shadow: 0 0 14px var(--green-glow);
+  animation: cardBeam 4.5s ease-in-out infinite;
+  z-index: 4;
+}
+
+@keyframes cardBeam {
+  0% {
+    left: -65%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
 }
 
 .browser-header {
   padding: 14px 18px;
   background: var(--card-header);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.12);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -356,11 +392,11 @@ body {
 
 .browser-url {
   flex: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(22, 201, 100, 0.06);
+  border: 1px solid rgba(74, 222, 128, 0.14);
   border-radius: 8px;
   padding: 6px 14px;
-  color: #94A39B;
+  color: var(--green-soft);
   font-size: 12.5px;
   letter-spacing: 0.2px;
 }
@@ -380,9 +416,9 @@ body {
 
 .browser-subtitle {
   margin-top: 12px;
-  color: #9BA8A1;
+  color: #A3B3AA;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .browser-checklist {
@@ -390,16 +426,27 @@ body {
   margin-top: 26px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .browser-checklist li {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: #CBD5CF;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(22, 201, 100, 0.04);
+  border: 1px solid rgba(74, 222, 128, 0.09);
+  color: #D6E2DB;
   font-size: 14.5px;
   line-height: 1.5;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.browser-checklist li:hover {
+  transform: translateX(4px);
+  border-color: rgba(74, 222, 128, 0.34);
+  background: rgba(22, 201, 100, 0.09);
 }
 
 .check-icon {
@@ -408,6 +455,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
   flex-shrink: 0;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
 }
 
 /* FAIXA DE TECNOLOGIAS (MARQUEE) */
@@ -417,8 +465,8 @@ body {
   max-width: 780px;
   margin-top: 44px;
   padding: 18px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(74, 222, 128, 0.12);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.12);
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
@@ -434,9 +482,14 @@ body {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  color: #6B7871;
+  color: #779484;
   letter-spacing: 0.3px;
   white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.tech-track span:hover {
+  color: var(--green-glow);
 }
 
 @keyframes techScroll {
@@ -454,7 +507,7 @@ body {
   min-height: 280px;
   padding: 84px 22px;
   text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(74, 222, 128, 0.08);
   background: var(--bg-surface);
 }
 
@@ -489,7 +542,7 @@ footer {
   text-align: center;
   color: #64746B;
   font-size: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(74, 222, 128, 0.08);
   background: #040605;
 }
 

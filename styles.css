@@ -7,6 +7,8 @@
   --bg-dark: #050807;
   --bg-header: #070B09;
   --bg-surface: #090F0C;
+  --card-bg: #0B120F;
+  --card-header: #070C0A;
   --pill-bg: rgba(11, 18, 15, 0.85);
   --pill-border: rgba(255, 255, 255, 0.09);
   --text-main: #F8FAFC;
@@ -32,7 +34,7 @@ body {
   overflow-x: hidden;
 }
 
-/* BARRA DE PROMOÇÃO MENOR COM EFEITO */
+/* BARRA DE PROMOÇÃO */
 
 .promo-bar {
   min-height: 34px;
@@ -97,7 +99,7 @@ body {
   }
 }
 
-/* CABEÇALHO COM LOGO ENCOSTADA À ESQUERDA E REDUZIDA */
+/* CABEÇALHO */
 
 .topbar {
   width: 100%;
@@ -134,11 +136,11 @@ body {
   transform-origin: left center;
 }
 
-/* HERO ESCURO COM GLOW SUTIL E GRADE */
+/* HERO */
 
 .hero {
   min-height: calc(100vh - 92px);
-  padding: 38px 22px 96px;
+  padding: 38px 22px 72px;
   position: relative;
   display: flex;
   justify-content: center;
@@ -296,6 +298,154 @@ body {
   color: var(--green-glow);
   font-weight: 700;
   font-size: 13px;
+}
+
+/* SEÇÃO MOCKUP DE NAVEGADOR */
+
+.browser-section {
+  padding: 24px 20px 64px;
+  background: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.browser-card {
+  width: 100%;
+  max-width: 540px;
+  background: linear-gradient(180deg, #0D1612 0%, #09100D 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.browser-header {
+  padding: 14px 18px;
+  background: var(--card-header);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.browser-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.browser-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red {
+  background: #EF4444;
+}
+
+.dot-yellow {
+  background: #F59E0B;
+}
+
+.dot-green {
+  background: #22C55E;
+}
+
+.browser-url {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: #94A39B;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
+}
+
+.browser-body {
+  padding: 32px 26px 36px;
+  text-align: left;
+}
+
+.browser-body h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(23px, 5.5vw, 30px);
+  line-height: 1.18;
+  letter-spacing: -0.6px;
+  color: #FFFFFF;
+}
+
+.browser-subtitle {
+  margin-top: 12px;
+  color: #9BA8A1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.browser-checklist {
+  list-style: none;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.browser-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #CBD5CF;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.check-icon {
+  color: var(--green-glow);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+/* FAIXA DE TECNOLOGIAS (MARQUEE) */
+
+.tech-marquee {
+  width: 100%;
+  max-width: 780px;
+  margin-top: 44px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.tech-track {
+  display: flex;
+  width: max-content;
+  gap: 38px;
+  animation: techScroll 22s linear infinite;
+}
+
+.tech-track span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #6B7871;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+@keyframes techScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* SEÇÕES INFERIORES */

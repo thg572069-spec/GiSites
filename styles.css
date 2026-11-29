@@ -1082,12 +1082,21 @@ body {
   justify-content: center;
 }
 
+.scale-visual--cutout {
+  background: radial-gradient(circle at 50% 60%, rgba(22, 201, 100, 0.14), rgba(7, 13, 10, 0.85) 75%);
+  padding: 12px;
+}
+
 .scale-visual img {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
-  mix-blend-mode: lighten;
+}
+
+.scale-visual--cutout img {
+  object-fit: contain;
+  max-height: 360px;
 }
 
 @media (min-width: 720px) {

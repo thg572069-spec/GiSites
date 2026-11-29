@@ -2182,42 +2182,6 @@ body {
   color: #8EA398;
 }
 
-/* SEÇÕES INFERIORES */
-
-.next-section {
-  min-height: 280px;
-  padding: 84px 22px;
-  text-align: center;
-  border-top: 1px solid rgba(74, 222, 128, 0.08);
-  background: var(--bg-surface);
-}
-
-.next-section:nth-of-type(even) {
-  background: var(--bg-dark);
-}
-
-.section-kicker {
-  color: var(--green-glow);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.next-section h2 {
-  max-width: 640px;
-  margin: 14px auto 12px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(25px, 4vw, 38px);
-  line-height: 1.15;
-}
-
-.next-section p {
-  max-width: 520px;
-  margin: 0 auto;
-  color: var(--text-muted);
-  line-height: 1.68;
-}
-
 footer {
   padding: 24px 20px 84px;
   text-align: center;
